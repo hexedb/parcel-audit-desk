@@ -2,9 +2,9 @@
 
 **Which delivery charges should a store dispute?** This local Python app checks an invoice against a rate card, explains each difference and gives the reviewer control over the final claim.
 
-[Interactive HTML demo](demo.html) · [Excel review pack](sample.xlsx) · [Invoice CSV](invoice.csv) · [Rate card](rates.json) · [21 automated tests](test_audit.py)
+[Open live demo](https://hexedb.github.io/parcel-audit-desk/) · [Excel review pack](sample.xlsx) · [Invoice CSV](invoice.csv) · [Rate card](rates.json) · [21 automated tests](test_audit.py)
 
-To explore without installing anything, download **demo.html** using GitHub’s **Download raw file** button and open it in a browser. The report works offline. Select **Duplicate**, then **Compare matching lines** to see two charges for the same shipment.
+The live demo opens directly in your browser. Select **Duplicate**, then **Compare matching lines** to see two charges for the same shipment.
 
 ![Sample invoice breakdown and potential overbilling by cause](preview.png)
 
