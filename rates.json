@@ -1,0 +1,12 @@
+{
+  "name": "Northwind Q2",
+  "divisor": 5000,
+  "remote_cents": 475,
+  "fuel_bps": 1250,
+  "zones": {
+    "A": {"base_cents": 380, "step_cents": 42},
+    "B": {"base_cents": 515, "step_cents": 53},
+    "C": {"base_cents": 680, "step_cents": 72},
+    "D": {"base_cents": 925, "step_cents": 98}
+  }
+}

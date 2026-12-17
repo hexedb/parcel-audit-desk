@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parcel Audit Desk</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #172e32;
+        --muted: #597177;
+        --line: #dce4e1;
+        --teal: #086956;
+        --bg: #f4f6f3;
+        --orange: #ab461d;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          15px/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #122f32;
+        color: white;
+      }
+      nav,
+      main {
+        max-width: 1512px;
+        margin: auto;
+        padding: 0 4vw;
+      }
+      nav,
+      .flex,
+      .spread,
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      nav {
+        height: 74px;
+      }
+      nav a {
+        color: white;
+      }
+      .brand {
+        font-size: 20px;
+        letter-spacing: -0.7px;
+        font-weight: 650;
+        margin-right: auto;
+      }
+      .brand svg {
+        height: 36px;
+        width: 36px;
+      }
+      .tag,
+      small,
+      label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .tag {
+        color: #afeace;
+        letter-spacing: 0.5px;
+      }
+      button,
+      input,
+      textarea,
+      select,
+      .action {
+        font: inherit;
+        border: 1px solid #c9d6d2;
+        border-radius: 8px;
+        color: inherit;
+        background: white;
+        padding: 9px 14px;
+        min-height: 40px;
+      }
+      button,
+      select,
+      .action {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      button:hover,
+      .action:hover {
+        border-color: var(--teal);
+        background: #e2f5ee;
+        color: var(--ink);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .primary {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: white;
+      }
+      nav .action {
+        background: transparent;
+        border-color: #587273;
+      }
+      nav .primary {
+        background: #c9f693;
+        color: #123634;
+      }
+      main {
+        padding-bottom: 50px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .heading {
+        margin: 30px 0 23px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 3vw, 39px);
+        letter-spacing: -1.6px;
+        line-height: 1.3;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .heading p {
+        margin-top: 5px;
+      }
+      .mono,
+      code {
+        font:
+          13px ui-monospace,
+          Consolas,
+          monospace;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .panel,
+      dialog {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: 0 2px 3px #142a2904;
+      }
+      .metric {
+        padding: 21px 24px;
+      }
+      .metric strong {
+        display: block;
+        font-size: clamp(26px, 2.4vw, 36px);
+        letter-spacing: -1.4px;
+        margin: 6px 0;
+        font-weight: 650;
+      }
+      .metric:first-child {
+        background: #163f3e;
+        color: white;
+        border: 0;
+      }
+      .metric:first-child strong {
+        color: #c9f693;
+      }
+      .metric:first-child small,
+      .metric:first-child p {
+        color: #c1dcd4;
+      }
+      .mix {
+        margin: 16px 0;
+        padding: 16px 23px;
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+      #bar {
+        display: flex;
+        gap: 3px;
+        height: 13px;
+        border-radius: 7px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 20px;
+        row-gap: 6px;
+        margin-top: 8px;
+      }
+      .legend button {
+        font-size: 13px;
+        color: var(--muted);
+        border: 0;
+        padding: 0;
+        min-height: 24px;
+      }
+      i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 6px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.9fr) minmax(355px, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        padding: 17px;
+      }
+      .filters input {
+        min-width: 120px;
+        flex: 1;
+        width: 100%;
+        font-size: 14px;
+      }
+      .filters select {
+        padding: 8px;
+        font-size: 13px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 14px;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 15px 12px;
+        border-top: 1px solid #e8edeb;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 18px;
+      }
+      th:nth-child(2),
+      td:nth-child(2) {
+        text-align: left;
+      }
+      td:last-child,
+      th:last-child {
+        padding-right: 18px;
+      }
+      th {
+        padding-block: 11px;
+        background: #f7f9f8;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      tr[data-id] {
+        cursor: pointer;
+      }
+      tr[data-id]:hover {
+        background: #f3f9f6;
+      }
+      tr.selected {
+        background: #e8f6ef;
+        box-shadow: inset 4px 0 var(--teal);
+      }
+      .ref {
+        border: 0;
+        padding: 0;
+        min-height: 24px;
+        color: var(--teal);
+        background: none;
+      }
+      .plus {
+        color: var(--orange);
+        font-weight: 650;
+      }
+      .pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: #eef2f3;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .Pending {
+        color: #955004;
+        background: #fff0d6;
+      }
+      .Claim {
+        color: #03644e;
+        background: #d9f6e8;
+      }
+      .Waived {
+        background: #f0eefa;
+        color: #5a4789;
+      }
+      .pager {
+        padding: 14px 18px;
+        border-top: 1px solid var(--line);
+      }
+      .pager button {
+        padding: 5px 12px;
+        min-height: 33px;
+      }
+      aside {
+        padding: 22px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      aside h2 {
+        font-size: 23px;
+      }
+      aside .spread {
+        margin: 7px 0;
+      }
+      .rule {
+        margin: 17px 0;
+        border-top: 1px solid var(--line);
+      }
+      .explain {
+        padding: 14px;
+        background: #f2f6f4;
+        border-radius: 10px;
+        margin: 15px 0;
+        font-size: 14px;
+      }
+      .explain p {
+        margin-top: 5px;
+        font-size: 13px;
+      }
+      .formula {
+        padding: 10px 0;
+        font-size: 14px;
+      }
+      .total {
+        font-size: 18px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 13px 0;
+        font-size: 13px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-weight: 600;
+      }
+      details p {
+        font-size: 13px;
+        margin: 7px 0;
+      }
+      label {
+        display: block;
+        margin: 10px 0 5px;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        font-size: 14px;
+      }
+      #review .flex {
+        margin-top: 8px;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      #review button {
+        padding: 8px 11px;
+        flex: 1;
+      }
+      #review .current {
+        outline: 2px solid #73ad9f;
+        outline-offset: 1px;
+      }
+      dialog {
+        max-width: min(460px, 94vw);
+        padding: 25px;
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: #0b252685;
+      }
+      dialog input {
+        width: 100%;
+      }
+      dialog p {
+        margin: 10px 0;
+      }
+      dialog .flex {
+        margin-top: 18px;
+        justify-content: end;
+      }
+      .error {
+        color: #a72917;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #notice {
+        position: fixed;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 10px;
+        background: var(--ink);
+        color: white;
+        padding: 14px;
+        z-index: 3;
+        max-width: 90vw;
+      }
+      footer {
+        padding-top: 25px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :focus-visible {
+        outline: 3px solid #4d86df;
+        outline-offset: 2px;
+      }
+      @media (max-width: 1150px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .metric {
+          padding: 16px;
+        }
+        .mix {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        nav,
+        main {
+          padding-inline: 3vw;
+        }
+      }
+      @media (max-width: 760px) {
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .metric {
+          padding: 12px;
+        }
+        .metric strong {
+          font-size: 23px;
+        }
+        .metric p {
+          font-size: 12px;
+        }
+        .heading {
+          flex-wrap: wrap;
+          margin: 20px 0 14px;
+        }
+        .heading h1 {
+          font-size: 28px;
+        }
+        .flex {
+          gap: 7px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .tag {
+          display: none;
+        }
+        nav {
+          height: auto;
+          min-height: 62px;
+          padding-block: 12px;
+          flex-wrap: wrap;
+        }
+        nav .action,
+        nav button {
+          font-size: 12px;
+          padding: 8px;
+        }
+        .legend {
+          column-gap: 10px;
+        }
+        .mix {
+          padding: 14px;
+        }
+        .filters input {
+          flex-basis: 100%;
+        }
+        .filters {
+          padding: 12px;
+        }
+        .filters select {
+          flex: 1;
+        }
+        .filters button {
+          padding: 7px;
+        }
+        .pager {
+          flex-wrap: wrap;
+        }
+        th,
+        td {
+          padding: 12px 8px;
+        }
+        td:nth-child(3),
+        td:nth-child(4),
+        th:nth-child(3),
+        th:nth-child(4) {
+          display: none;
+        }
+        td:first-child,
+        th:first-child {
+          padding-left: 9px;
+        }
+        td:last-child,
+        th:last-child {
+          padding-right: 9px;
+        }
+        .pill {
+          padding: 3px 5px;
+        }
+        .ref,
+        table {
+          font-size: 12px;
+        }
+        aside {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="#c9f693"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          >
+            <path d="M20 2 37 11 20 20 3 11Z M3 11v18l17 9 17-9V11 M20 20v18 M11 7l17 9v8" /></svg
+          >Parcel Audit Desk
+        </div>
+        <span id="mode" class="tag"></span>
+        <a id="html" class="action" hidden>Save snapshot</a
+        ><button class="primary" id="import" hidden>Import invoice</button>
+      </nav>
+    </header>
+    <main>
+      <div class="spread heading">
+        <div>
+          <h1>Invoice review</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="flex">
+          <button id="rules">Rate card</button
+          ><a id="xlsx" class="action primary" hidden>Export Excel ↓</a>
+        </div>
+      </div>
+      <section class="metrics" id="metrics" aria-label="Invoice totals"></section>
+      <section class="panel mix">
+        <div>
+          <h3>Overbilling by cause</h3>
+          <p>Filter by a category</p>
+        </div>
+        <div>
+          <div id="bar"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel">
+          <div class="filters">
+            <input
+              id="search"
+              type="search"
+              placeholder="Tracking or line ID"
+              aria-label="Search by tracking or line ID"
+            />
+            <select id="status" aria-label="Filter by review state">
+              <option>Overbilled</option>
+              <option>All lines</option>
+              <option>Pending</option>
+              <option>Claim</option>
+              <option>Waived</option>
+              <option>Excluded</option>
+            </select>
+            <select id="reason" aria-label="Filter by cause">
+              <option>All causes</option>
+            </select>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tracking</th>
+                  <th>Cause</th>
+                  <th>Billed</th>
+                  <th>Rated</th>
+                  <th>Variance</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody id="lines"></tbody>
+            </table>
+          </div>
+          <div class="spread pager">
+            <small id="range" aria-live="polite"></small>
+            <div class="flex">
+              <button id="prev">Previous</button><button id="next">Next</button>
+            </div>
+          </div>
+        </section>
+        <aside id="detail" class="panel" aria-label="Line breakdown"></aside>
+      </div>
+      <footer>
+        USD · Positive differences are candidates for review. Nothing is submitted to the carrier.
+        Each tracking ID represents one complete shipment.
+      </footer>
+    </main>
+    <dialog id="rateDialog">
+      <h2>Rate card</h2>
+      <div id="ruleBody"></div>
+      <form method="dialog" class="flex"><button>Close</button></form>
+    </dialog>
+    <dialog id="uploadDialog">
+      <form id="files">
+        <h2>Import an invoice</h2>
+        <p>
+          Select a CSV and a JSON rate card using the sample schemas. Importing the same pair
+          reopens its saved decisions.
+        </p>
+        <label for="invoice">Invoice CSV · up to 5,000 lines</label
+        ><input id="invoice" type="file" accept=".csv" required />
+        <label for="rateFile">Rate card JSON</label
+        ><input id="rateFile" type="file" accept=".json" required />
+        <p class="error" id="uploadError" role="alert"></p>
+        <div class="flex">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" id="run">Run audit</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script>
+      "use strict";
+      const { interactive, audit } = __AUDIT_PAYLOAD__;
+      const { rows, rules, id } = audit,
+        base = "/audits/" + id;
+      const $ = (s) => document.getElementById(s);
+      const money = (n) =>
+        (n < 0 ? "−" : "") +
+        "$" +
+        (Math.abs(n) / 100).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      const esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const pair = (label, value) =>
+        '<div class="spread"><span>' + label + "</span><b>" + value + "</b></div>";
+      const badge = (r) => '<span class="pill ' + r.state + '">' + r.state + "</span>";
+      const sum = (list, field) => list.reduce((n, r) => n + r[field], 0);
+      const sorted = rows.slice().sort((a, b) => b.delta - a.delta);
+      const over = sorted.filter((r) => r.delta > 0);
+      const counts = {},
+        colors = {
+          Duplicate: "#117769",
+          Transport: "#6785ca",
+          Surcharge: "#df9651",
+          Fuel: "#9472bd",
+          Mixed: "#9fae46",
+        };
+      let page = 0,
+        chosen = null,
+        timer;
+      const per = 9;
+      $("mode").textContent = interactive ? "LOCAL WORKSPACE" : "READ-ONLY SNAPSHOT";
+      $("subtitle").textContent =
+        rules.name +
+        "   /   " +
+        rows.length +
+        " invoice lines   /   Audit " +
+        id.slice(0, 8).toUpperCase();
+      for (const name of new Set(rows.map((r) => r.reason).sort()))
+        $("reason").add(new Option(name));
+      if (!over.length) $("status").value = "All lines";
+      for (const r of over) counts[r.reason] = (counts[r.reason] || 0) + r.delta;
+      for (const [cause, value] of Object.entries(counts).sort((a, b) => b[1] - a[1])) {
+        const block = document.createElement("span");
+        block.style.cssText = "background:" + colors[cause] + ";flex:" + value;
+        $("bar").append(block);
+        const label = document.createElement("button");
+        label.innerHTML =
+          '<i style="background:' + colors[cause] + '"></i>' + cause + " " + money(value);
+        label.onclick = () => {
+          $("reason").value = cause;
+          $("status").value = "Overbilled";
+          $("search").value = "";
+          resetPage();
+        };
+        $("legend").append(label);
+      }
+      if (!over.length) $("legend").textContent = "No positive variances";
+      $("ruleBody").innerHTML =
+        "<p>" +
+        esc(rules.name) +
+        " · USD</p>" +
+        Object.entries(rules.zones)
+          .map(([z, b]) =>
+            pair("Zone " + z, money(b.base_cents) + " + " + money(b.step_cents) + " / ½ kg"),
+          )
+          .join("") +
+        "<p>Round the higher of actual and dimensional weight up to a half kilogram. Divide cubic centimeters by " +
+        rules.divisor +
+        " for dimensional kilograms.</p><p>Fuel is " +
+        rules.fuel_bps / 100 +
+        "% of transport. Remote delivery adds " +
+        money(rules.remote_cents) +
+        ". Repeated identical shipments are rated at zero after the first line.</p>";
+      $("rules").onclick = () => $("rateDialog").showModal();
+      function metrics() {
+        const selected = over.filter((r) => r.state === "Claim");
+        const short = sorted.filter((r) => r.delta < 0);
+        const data = [
+          ["Potential overbilling", sum(over, "delta"), over.length + " flagged lines"],
+          ["Carrier invoice", sum(rows, "billed"), money(sum(rows, "expected")) + " rated total"],
+          [
+            "Selected for claim",
+            sum(selected, "delta"),
+            over.filter((r) => r.state === "Pending").length + " awaiting review",
+          ],
+          ["Underbilling", -sum(short, "delta"), short.length + " lines kept separate"],
+        ];
+        $("metrics").innerHTML = data
+          .map(
+            ([label, n, sub]) =>
+              '<div class="panel metric"><small>' +
+              label +
+              "</small><strong>" +
+              money(n) +
+              "</strong><p>" +
+              sub +
+              "</p></div>",
+          )
+          .join("");
+      }
+      function draw() {
+        metrics();
+        const q = $("search").value.trim().toLowerCase(),
+          state = $("status").value,
+          why = $("reason").value;
+        const list = sorted.filter(
+          (r) =>
+            (state === "All lines" ||
+              state === r.state ||
+              (state === "Overbilled" && r.delta > 0)) &&
+            (why === "All causes" || why === r.reason) &&
+            (q.startsWith("=")
+              ? r.tracking.toLowerCase() === q.slice(1)
+              : [r.tracking, r.line_id].some((v) => v.toLowerCase().includes(q))),
+        );
+        const total = list.length;
+        page = Math.max(0, Math.min(page, Math.ceil(total / per) - 1));
+        const offset = page * per,
+          shown = list.slice(offset, offset + per);
+        if (!shown.includes(chosen)) chosen = shown[0];
+        $("prev").disabled = page === 0;
+        $("next").disabled = offset + per >= total;
+        $("range").textContent = total
+          ? offset + 1 + "–" + (offset + shown.length) + " of " + total + " lines"
+          : "No matching lines";
+        $("lines").innerHTML =
+          shown
+            .map(
+              (r) =>
+                '<tr data-id="' +
+                r.line_id +
+                '" class="' +
+                (r === chosen ? "selected" : "") +
+                '"><td><button class="ref">' +
+                esc(r.tracking) +
+                "</button></td><td>" +
+                r.reason +
+                "</td><td>" +
+                money(r.billed) +
+                "</td><td>" +
+                money(r.expected) +
+                '</td><td class="' +
+                (r.delta > 0 ? "plus" : "") +
+                '">' +
+                money(r.delta) +
+                "</td><td>" +
+                badge(r) +
+                "</td></tr>",
+            )
+            .join("") || '<tr><td colspan="6">Try a different filter or reset.</td></tr>';
+        detail(chosen);
+      }
+      function detail(r) {
+        if (!r) {
+          $("detail").innerHTML = "<p>Select a line to inspect its charges.</p>";
+          return;
+        }
+        const t = r.quote,
+          orig = r.original;
+        const note = orig
+          ? "Same tracking ID, dimensions and charges as " +
+            esc(orig) +
+            ". Only the first occurrence is billable under this rate card."
+          : "Zone " +
+            r.zone +
+            " · " +
+            r.grams / 1000 +
+            " kg actual · " +
+            (t.volume / rules.divisor).toFixed(3) +
+            " kg dimensional. Billable weight is " +
+            t.steps / 2 +
+            " kg.";
+        const math =
+          money(t.base) + " + " + t.steps + " × " + money(t.step) + " = " + money(t.transport);
+        const msg = r.reason === "Offset" ? "Component variances cancel out. No net claim." : note;
+        $("detail").innerHTML =
+          '<div class="spread"><small class="mono">' +
+          esc(r.line_id) +
+          " / ZONE " +
+          r.zone +
+          "</small>" +
+          badge(r) +
+          "</div><h2>" +
+          esc(r.tracking) +
+          "</h2>" +
+          '<div class="explain"><b>' +
+          r.reason +
+          "</b><p>" +
+          msg +
+          "</p>" +
+          (orig ? '<button class="ref" id="compare">Compare matching lines →</button>' : "") +
+          "</div>" +
+          '<div class="formula">' +
+          pair("Invoiced total", money(r.billed)) +
+          pair("Expected charge", money(r.expected)) +
+          '<div class="rule"></div><div class="total">' +
+          pair("Variance", money(r.delta)) +
+          "</div></div>" +
+          "<details open><summary>Calculation breakdown</summary><p>" +
+          [r.length_cm, r.width_cm, r.height_cm].join(" × ") +
+          " cm · " +
+          r.grams +
+          " g</p>" +
+          pair("Transport", math) +
+          pair("Fuel · " + rules.fuel_bps / 100 + "%", money(t.fuel)) +
+          pair("Remote fee", money(t.surcharge)) +
+          (orig ? "<p>Quote applies to the first occurrence only.</p>" : "") +
+          "<p>Billed breakdown</p>" +
+          pair(
+            "Transport / fuel / fee",
+            [r.transport, r.fuel, r.surcharge].map(money).join(" / "),
+          ) +
+          "</details>" +
+          (r.delta > 0 && interactive
+            ? '<div id="review"><label for="note">Review note</label><textarea rows="2" maxlength="200" id="note" placeholder="Optional reason for this decision">' +
+              esc(r.note) +
+              '</textarea><div class="flex">' +
+              ["Claim", "Waived", "Pending"]
+                .map(
+                  (s, i) =>
+                    '<button data-state="' +
+                    s +
+                    '" class="' +
+                    (i === 0 ? "primary " : "") +
+                    (s === r.state ? "current" : "") +
+                    '">' +
+                    ["Add to claim", "Waive", "Reopen"][i] +
+                    "</button>",
+                )
+                .join("") +
+              "</div></div>"
+            : "<p>" +
+              esc(
+                r.note ||
+                  (!interactive
+                    ? "Read-only report · Select another line to inspect it."
+                    : "No positive difference to claim."),
+              ) +
+              "</p>");
+        if (orig) {
+          $("compare").onclick = () => {
+            $("status").value = "All lines";
+            $("reason").selectedIndex = 0;
+            $("search").value = "=" + r.tracking;
+            page = 0;
+            draw();
+            $("lines").scrollIntoView({block: "center"});
+          };
+        }
+      }
+      $("lines").onclick = (e) => {
+        const tr = e.target.closest("tr[data-id]");
+        if (!tr) return;
+        chosen = rows.find((r) => r.line_id === tr.dataset.id);
+        draw();
+        if (innerWidth <= 1150) $("detail").scrollIntoView({ block: "start" });
+      };
+      function resetPage() {
+        page = 0;
+        chosen = null;
+        draw();
+      }
+      $("prev").onclick = () => {
+        page--;
+        draw();
+      };
+      $("next").onclick = () => {
+        page++;
+        draw();
+      };
+      $("reset").onclick = () => {
+        $("status").selectedIndex = over.length ? 0 : 1;
+        $("reason").selectedIndex = 0;
+        $("search").value = "";
+        resetPage();
+      };
+      $("search").oninput = resetPage;
+      $("status").onchange = resetPage;
+      $("reason").onchange = () => {
+        if (["Underbilled", "Offset", "Matched"].includes($("reason").value))
+          $("status").value = "All lines";
+        resetPage();
+      };
+      function notify(msg) {
+        clearTimeout(timer);
+        $("notice").hidden = false;
+        $("notice").textContent = msg;
+        timer = setTimeout(() => ($("notice").hidden = true), 4800);
+      }
+      async function request(url, method, body) {
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const payload = await res.json();
+        if (!res.ok)
+          throw Error(
+            typeof payload.detail === "string"
+              ? payload.detail
+              : "Invalid input. Check file size, schema or note.",
+          );
+        return payload;
+      }
+      if (interactive) {
+        for (const key of ["xlsx", "html", "import"]) $(key).hidden = false;
+        for (const kind of ["xlsx", "html"]) $(kind).href = base + "/download/" + kind;
+        $("import").onclick = () => $("uploadDialog").showModal();
+        $("cancel").onclick = () => $("uploadDialog").close();
+        $("files").onsubmit = async (e) => {
+          e.preventDefault();
+          $("uploadError").textContent = "";
+          $("run").disabled = true;
+          try {
+            const inv = $("invoice").files[0],
+              rt = $("rateFile").files[0];
+            if (inv.size > 1600000 || rt.size > 12000)
+              throw Error("Use an invoice up to 1.6 MB and a rate card up to 12 KB.");
+            const result = await request("/audits", "POST", {
+              invoice: await inv.text(),
+              rates: await rt.text(),
+            });
+            location.assign("/desk/" + result.id);
+          } catch (err) {
+            $("uploadError").textContent = err.message;
+          } finally {
+            $("run").disabled = false;
+          }
+        };
+        $("detail").onclick = async (e) => {
+          const state = e.target.dataset.state;
+          if (!state) return;
+          const r = chosen,
+            note = $("note")
+              .value.trim()
+              .replace(/[\r\n\t]/g, " ");
+          e.target.disabled = true;
+          try {
+            const result = await request(base + "/lines/" + r.line_id, "PUT", {
+              state,
+              note,
+              version: r.version,
+            });
+            Object.assign(r, { state, note, version: result.version });
+            draw();
+            notify(r.line_id + " · " + state + " saved");
+          } catch (err) {
+            notify(err.message);
+          } finally {
+            e.target.disabled = false;
+          }
+        };
+      }
+      draw();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+.venv/
+.ruff_cache/
+*.db*
+*.sqlite*
+.env*
+__pycache__/
+*.csv
+*.html
+*.xlsx
+!invoice.csv
+!desk.html
+!demo.html
+!sample.xlsx
