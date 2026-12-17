@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parcel Audit Desk</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #172e32;
+        --muted: #597177;
+        --line: #dce4e1;
+        --teal: #086956;
+        --bg: #f4f6f3;
+        --orange: #ab461d;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          15px/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #122f32;
+        color: white;
+      }
+      nav,
+      main {
+        max-width: 1512px;
+        margin: auto;
+        padding: 0 4vw;
+      }
+      nav,
+      .flex,
+      .spread,
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      nav {
+        height: 74px;
+      }
+      nav a {
+        color: white;
+      }
+      .brand {
+        font-size: 20px;
+        letter-spacing: -0.7px;
+        font-weight: 650;
+        margin-right: auto;
+      }
+      .brand svg {
+        height: 36px;
+        width: 36px;
+      }
+      .tag,
+      small,
+      label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .tag {
+        color: #afeace;
+        letter-spacing: 0.5px;
+      }
+      button,
+      input,
+      textarea,
+      select,
+      .action {
+        font: inherit;
+        border: 1px solid #c9d6d2;
+        border-radius: 8px;
+        color: inherit;
+        background: white;
+        padding: 9px 14px;
+        min-height: 40px;
+      }
+      button,
+      select,
+      .action {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      button:hover,
+      .action:hover {
+        border-color: var(--teal);
+        background: #e2f5ee;
+        color: var(--ink);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .primary {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: white;
+      }
+      nav .action {
+        background: transparent;
+        border-color: #587273;
+      }
+      nav .primary {
+        background: #c9f693;
+        color: #123634;
+      }
+      main {
+        padding-bottom: 50px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .heading {
+        margin: 30px 0 23px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 3vw, 39px);
+        letter-spacing: -1.6px;
+        line-height: 1.3;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .heading p {
+        margin-top: 5px;
+      }
+      .mono,
+      code {
+        font:
+          13px ui-monospace,
+          Consolas,
+          monospace;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .panel,
+      dialog {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: 0 2px 3px #142a2904;
+      }
+      .metric {
+        padding: 21px 24px;
+      }
+      .metric strong {
+        display: block;
+        font-size: clamp(26px, 2.4vw, 36px);
+        letter-spacing: -1.4px;
+        margin: 6px 0;
+        font-weight: 650;
+      }
+      .metric:first-child {
+        background: #163f3e;
+        color: white;
+        border: 0;
+      }
+      .metric:first-child strong {
+        color: #c9f693;
+      }
+      .metric:first-child small,
+      .metric:first-child p {
+        color: #c1dcd4;
+      }
+      .mix {
+        margin: 16px 0;
+        padding: 16px 23px;
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+      #bar {
+        display: flex;
+        gap: 3px;
+        height: 13px;
+        border-radius: 7px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 20px;
+        row-gap: 6px;
+        margin-top: 8px;
+      }
+      .legend button {
+        font-size: 13px;
+        color: var(--muted);
+        border: 0;
+        padding: 0;
+        min-height: 24px;
+      }
+      i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 6px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.9fr) minmax(355px, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        padding: 17px;
+      }
+      .filters input {
+        min-width: 120px;
+        flex: 1;
+        width: 100%;
+        font-size: 14px;
+      }
+      .filters select {
+        padding: 8px;
+        font-size: 13px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 14px;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 15px 12px;
+        border-top: 1px solid #e8edeb;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 18px;
+      }
+      th:nth-child(2),
+      td:nth-child(2) {
+        text-align: left;
+      }
+      td:last-child,
+      th:last-child {
+        padding-right: 18px;
+      }
+      th {
+        padding-block: 11px;
+        background: #f7f9f8;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      tr[data-id] {
+        cursor: pointer;
+      }
+      tr[data-id]:hover {
+        background: #f3f9f6;
+      }
+      tr.selected {
+        background: #e8f6ef;
+        box-shadow: inset 4px 0 var(--teal);
+      }
+      .ref {
+        border: 0;
+        padding: 0;
+        min-height: 24px;
+        color: var(--teal);
+        background: none;
+      }
+      .plus {
+        color: var(--orange);
+        font-weight: 650;
+      }
+      .pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: #eef2f3;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .Pending {
+        color: #955004;
+        background: #fff0d6;
+      }
+      .Claim {
+        color: #03644e;
+        background: #d9f6e8;
+      }
+      .Waived {
+        background: #f0eefa;
+        color: #5a4789;
+      }
+      .pager {
+        padding: 14px 18px;
+        border-top: 1px solid var(--line);
+      }
+      .pager button {
+        padding: 5px 12px;
+        min-height: 33px;
+      }
+      aside {
+        padding: 22px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      aside h2 {
+        font-size: 23px;
+      }
+      aside .spread {
+        margin: 7px 0;
+      }
+      .rule {
+        margin: 17px 0;
+        border-top: 1px solid var(--line);
+      }
+      .explain {
+        padding: 14px;
+        background: #f2f6f4;
+        border-radius: 10px;
+        margin: 15px 0;
+        font-size: 14px;
+      }
+      .explain p {
+        margin-top: 5px;
+        font-size: 13px;
+      }
+      .formula {
+        padding: 10px 0;
+        font-size: 14px;
+      }
+      .total {
+        font-size: 18px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 13px 0;
+        font-size: 13px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-weight: 600;
+      }
+      details p {
+        font-size: 13px;
+        margin: 7px 0;
+      }
+      label {
+        display: block;
+        margin: 10px 0 5px;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        font-size: 14px;
+      }
+      #review .flex {
+        margin-top: 8px;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      #review button {
+        padding: 8px 11px;
+        flex: 1;
+      }
+      #review .current {
+        outline: 2px solid #73ad9f;
+        outline-offset: 1px;
+      }
+      dialog {
+        max-width: min(460px, 94vw);
+        padding: 25px;
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: #0b252685;
+      }
+      dialog input {
+        width: 100%;
+      }
+      dialog p {
+        margin: 10px 0;
+      }
+      dialog .flex {
+        margin-top: 18px;
+        justify-content: end;
+      }
+      .error {
+        color: #a72917;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #notice {
+        position: fixed;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 10px;
+        background: var(--ink);
+        color: white;
+        padding: 14px;
+        z-index: 3;
+        max-width: 90vw;
+      }
+      footer {
+        padding-top: 25px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :focus-visible {
+        outline: 3px solid #4d86df;
+        outline-offset: 2px;
+      }
+      @media (max-width: 1150px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .metric {
+          padding: 16px;
+        }
+        .mix {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        nav,
+        main {
+          padding-inline: 3vw;
+        }
+      }
+      @media (max-width: 760px) {
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .metric {
+          padding: 12px;
+        }
+        .metric strong {
+          font-size: 23px;
+        }
+        .metric p {
+          font-size: 12px;
+        }
+        .heading {
+          flex-wrap: wrap;
+          margin: 20px 0 14px;
+        }
+        .heading h1 {
+          font-size: 28px;
+        }
+        .flex {
+          gap: 7px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .tag {
+          display: none;
+        }
+        nav {
+          height: auto;
+          min-height: 62px;
+          padding-block: 12px;
+          flex-wrap: wrap;
+        }
+        nav .action,
+        nav button {
+          font-size: 12px;
+          padding: 8px;
+        }
+        .legend {
+          column-gap: 10px;
+        }
+        .mix {
+          padding: 14px;
+        }
+        .filters input {
+          flex-basis: 100%;
+        }
+        .filters {
+          padding: 12px;
+        }
+        .filters select {
+          flex: 1;
+        }
+        .filters button {
+          padding: 7px;
+        }
+        .pager {
+          flex-wrap: wrap;
+        }
+        th,
+        td {
+          padding: 12px 8px;
+        }
+        td:nth-child(3),
+        td:nth-child(4),
+        th:nth-child(3),
+        th:nth-child(4) {
+          display: none;
+        }
+        td:first-child,
+        th:first-child {
+          padding-left: 9px;
+        }
+        td:last-child,
+        th:last-child {
+          padding-right: 9px;
+        }
+        .pill {
+          padding: 3px 5px;
+        }
+        .ref,
+        table {
+          font-size: 12px;
+        }
+        aside {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="#c9f693"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          >
+            <path d="M20 2 37 11 20 20 3 11Z M3 11v18l17 9 17-9V11 M20 20v18 M11 7l17 9v8" /></svg
+          >Parcel Audit Desk
+        </div>
+        <span id="mode" class="tag"></span>
+        <a id="html" class="action" hidden>Save snapshot</a
+        ><button class="primary" id="import" hidden>Import invoice</button>
+      </nav>
+    </header>
+    <main>
+      <div class="spread heading">
+        <div>
+          <h1>Invoice review</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="flex">
+          <button id="rules">Rate card</button
+          ><a id="xlsx" class="action primary" hidden>Export Excel ↓</a>
+        </div>
+      </div>
+      <section class="metrics" id="metrics" aria-label="Invoice totals"></section>
+      <section class="panel mix">
+        <div>
+          <h3>Overbilling by cause</h3>
+          <p>Filter by a category</p>
+        </div>
+        <div>
+          <div id="bar"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel">
+          <div class="filters">
+            <input
+              id="search"
+              type="search"
+              placeholder="Tracking or line ID"
+              aria-label="Search by tracking or line ID"
+            />
+            <select id="status" aria-label="Filter by review state">
+              <option>Overbilled</option>
+              <option>All lines</option>
+              <option>Pending</option>
+              <option>Claim</option>
+              <option>Waived</option>
+              <option>Excluded</option>
+            </select>
+            <select id="reason" aria-label="Filter by cause">
+              <option>All causes</option>
+            </select>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tracking</th>
+                  <th>Cause</th>
+                  <th>Billed</th>
+                  <th>Rated</th>
+                  <th>Variance</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody id="lines"></tbody>
+            </table>
+          </div>
+          <div class="spread pager">
+            <small id="range" aria-live="polite"></small>
+            <div class="flex">
+              <button id="prev">Previous</button><button id="next">Next</button>
+            </div>
+          </div>
+        </section>
+        <aside id="detail" class="panel" aria-label="Line breakdown"></aside>
+      </div>
+      <footer>
+        USD · Positive differences are candidates for review. Nothing is submitted to the carrier.
+        Each tracking ID represents one complete shipment.
+      </footer>
+    </main>
+    <dialog id="rateDialog">
+      <h2>Rate card</h2>
+      <div id="ruleBody"></div>
+      <form method="dialog" class="flex"><button>Close</button></form>
+    </dialog>
+    <dialog id="uploadDialog">
+      <form id="files">
+        <h2>Import an invoice</h2>
+        <p>
+          Select a CSV and a JSON rate card using the sample schemas. Importing the same pair
+          reopens its saved decisions.
+        </p>
+        <label for="invoice">Invoice CSV · up to 5,000 lines</label
+        ><input id="invoice" type="file" accept=".csv" required />
+        <label for="rateFile">Rate card JSON</label
+        ><input id="rateFile" type="file" accept=".json" required />
+        <p class="error" id="uploadError" role="alert"></p>
+        <div class="flex">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" id="run">Run audit</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script>
+      "use strict";
+      const { interactive, audit } = {"interactive":false,"audit":{"id":"ce2c8709ba1eec66a2b9f4e997a38b4bf3b863a9fa6dea7c664c11c4b969b8db","rules":{"name":"Northwind Q2","divisor":5000,"remote_cents":475,"fuel_bps":1250,"zones":{"A":{"base_cents":380,"step_cents":42},"B":{"base_cents":515,"step_cents":53},"C":{"base_cents":680,"step_cents":72},"D":{"base_cents":925,"step_cents":98}}},"rows":[{"line_id":"L-0001","tracking":"NX-41008","zone":"B","grams":2190,"length_cm":36,"width_cm":36,"height_cm":17,"remote":0,"transport":992,"fuel":159,"surcharge":0,"quote":{"volume":22032,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":null,"billed":1151,"expected":1116,"delta":35,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0002","tracking":"NX-41256","zone":"B","grams":970,"length_cm":28,"width_cm":35,"height_cm":24,"remote":1,"transport":1045,"fuel":131,"surcharge":475,"quote":{"volume":23520,"steps":10,"base":515,"step":53,"transport":1045,"fuel":131,"surcharge":475},"original":null,"billed":1651,"expected":1651,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0003","tracking":"NX-41252","zone":"A","grams":6200,"length_cm":48,"width_cm":27,"height_cm":14,"remote":0,"transport":926,"fuel":116,"surcharge":0,"quote":{"volume":18144,"steps":13,"base":380,"step":42,"transport":926,"fuel":116,"surcharge":0},"original":null,"billed":1042,"expected":1042,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0004","tracking":"NX-41084","zone":"A","grams":1180,"length_cm":15,"width_cm":33,"height_cm":11,"remote":0,"transport":506,"fuel":63,"surcharge":0,"quote":{"volume":5445,"steps":3,"base":380,"step":42,"transport":506,"fuel":63,"surcharge":0},"original":null,"billed":569,"expected":569,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0005","tracking":"NX-41307","zone":"D","grams":7110,"length_cm":20,"width_cm":29,"height_cm":12,"remote":0,"transport":2395,"fuel":299,"surcharge":0,"quote":{"volume":6960,"steps":15,"base":925,"step":98,"transport":2395,"fuel":299,"surcharge":0},"original":null,"billed":2694,"expected":2694,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0006","tracking":"NX-41141","zone":"A","grams":5450,"length_cm":20,"width_cm":20,"height_cm":19,"remote":0,"transport":842,"fuel":105,"surcharge":0,"quote":{"volume":7600,"steps":11,"base":380,"step":42,"transport":842,"fuel":105,"surcharge":0},"original":null,"billed":947,"expected":947,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0007","tracking":"NX-41276","zone":"C","grams":4480,"length_cm":17,"width_cm":17,"height_cm":17,"remote":0,"transport":1328,"fuel":166,"surcharge":0,"quote":{"volume":4913,"steps":9,"base":680,"step":72,"transport":1328,"fuel":166,"surcharge":0},"original":null,"billed":1494,"expected":1494,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0008","tracking":"NX-41235","zone":"A","grams":5640,"length_cm":20,"width_cm":40,"height_cm":7,"remote":0,"transport":884,"fuel":111,"surcharge":475,"quote":{"volume":5600,"steps":12,"base":380,"step":42,"transport":884,"fuel":111,"surcharge":0},"original":null,"billed":1470,"expected":995,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0009","tracking":"NX-41268","zone":"C","grams":5250,"length_cm":15,"width_cm":32,"height_cm":13,"remote":0,"transport":1760,"fuel":184,"surcharge":0,"quote":{"volume":6240,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1944,"expected":1656,"delta":288,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0010","tracking":"NX-41143","zone":"D","grams":6350,"length_cm":52,"width_cm":22,"height_cm":28,"remote":0,"transport":2199,"fuel":275,"surcharge":0,"quote":{"volume":32032,"steps":13,"base":925,"step":98,"transport":2199,"fuel":275,"surcharge":0},"original":null,"billed":2474,"expected":2474,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0011","tracking":"NX-41051","zone":"B","grams":4380,"length_cm":22,"width_cm":10,"height_cm":25,"remote":0,"transport":992,"fuel":124,"surcharge":0,"quote":{"volume":5500,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":null,"billed":1116,"expected":1116,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0012","tracking":"NX-41309","zone":"C","grams":9130,"length_cm":26,"width_cm":38,"height_cm":11,"remote":1,"transport":2048,"fuel":256,"surcharge":475,"quote":{"volume":10868,"steps":19,"base":680,"step":72,"transport":2048,"fuel":256,"surcharge":475},"original":null,"billed":2779,"expected":2779,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0013","tracking":"NX-41150","zone":"A","grams":7310,"length_cm":21,"width_cm":15,"height_cm":17,"remote":0,"transport":1010,"fuel":126,"surcharge":0,"quote":{"volume":5355,"steps":15,"base":380,"step":42,"transport":1010,"fuel":126,"surcharge":0},"original":null,"billed":1136,"expected":1136,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0014","tracking":"NX-41154","zone":"A","grams":2720,"length_cm":30,"width_cm":23,"height_cm":17,"remote":0,"transport":632,"fuel":79,"surcharge":0,"quote":{"volume":11730,"steps":6,"base":380,"step":42,"transport":632,"fuel":79,"surcharge":0},"original":null,"billed":711,"expected":711,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0015","tracking":"NX-41243","zone":"C","grams":2450,"length_cm":24,"width_cm":12,"height_cm":30,"remote":0,"transport":1040,"fuel":130,"surcharge":0,"quote":{"volume":8640,"steps":5,"base":680,"step":72,"transport":1040,"fuel":130,"surcharge":0},"original":null,"billed":1170,"expected":1170,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0016","tracking":"NX-41306","zone":"B","grams":2160,"length_cm":52,"width_cm":23,"height_cm":13,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":15548,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0017","tracking":"NX-41275","zone":"B","grams":9130,"length_cm":50,"width_cm":38,"height_cm":14,"remote":0,"transport":1522,"fuel":190,"surcharge":0,"quote":{"volume":26600,"steps":19,"base":515,"step":53,"transport":1522,"fuel":190,"surcharge":0},"original":null,"billed":1712,"expected":1712,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0018","tracking":"NX-41227","zone":"A","grams":1480,"length_cm":38,"width_cm":16,"height_cm":16,"remote":1,"transport":548,"fuel":69,"surcharge":475,"quote":{"volume":9728,"steps":4,"base":380,"step":42,"transport":548,"fuel":69,"surcharge":475},"original":null,"billed":1092,"expected":1092,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0019","tracking":"NX-41297","zone":"B","grams":5530,"length_cm":27,"width_cm":39,"height_cm":8,"remote":0,"transport":1151,"fuel":144,"surcharge":0,"quote":{"volume":8424,"steps":12,"base":515,"step":53,"transport":1151,"fuel":144,"surcharge":0},"original":null,"billed":1295,"expected":1295,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0020","tracking":"NX-41115","zone":"A","grams":7500,"length_cm":31,"width_cm":21,"height_cm":28,"remote":0,"transport":1010,"fuel":126,"surcharge":0,"quote":{"volume":18228,"steps":15,"base":380,"step":42,"transport":1010,"fuel":126,"surcharge":0},"original":null,"billed":1136,"expected":1136,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0021","tracking":"NX-41196","zone":"C","grams":7120,"length_cm":14,"width_cm":32,"height_cm":14,"remote":0,"transport":1760,"fuel":220,"surcharge":0,"quote":{"volume":6272,"steps":15,"base":680,"step":72,"transport":1760,"fuel":220,"surcharge":0},"original":null,"billed":1980,"expected":1980,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0022","tracking":"NX-41295","zone":"C","grams":5740,"length_cm":40,"width_cm":14,"height_cm":30,"remote":1,"transport":1544,"fuel":193,"surcharge":475,"quote":{"volume":16800,"steps":12,"base":680,"step":72,"transport":1544,"fuel":193,"surcharge":475},"original":null,"billed":2212,"expected":2212,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0023","tracking":"NX-41239","zone":"B","grams":1830,"length_cm":18,"width_cm":25,"height_cm":20,"remote":0,"transport":727,"fuel":91,"surcharge":0,"quote":{"volume":9000,"steps":4,"base":515,"step":53,"transport":727,"fuel":91,"surcharge":0},"original":null,"billed":818,"expected":818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0024","tracking":"NX-41152","zone":"B","grams":9480,"length_cm":54,"width_cm":29,"height_cm":9,"remote":0,"transport":1522,"fuel":190,"surcharge":0,"quote":{"volume":14094,"steps":19,"base":515,"step":53,"transport":1522,"fuel":190,"surcharge":0},"original":null,"billed":1712,"expected":1712,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0025","tracking":"NX-41117","zone":"B","grams":2660,"length_cm":36,"width_cm":38,"height_cm":30,"remote":0,"transport":1416,"fuel":177,"surcharge":0,"quote":{"volume":41040,"steps":17,"base":515,"step":53,"transport":1416,"fuel":177,"surcharge":0},"original":null,"billed":1593,"expected":1593,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0026","tracking":"NX-41168","zone":"A","grams":4740,"length_cm":29,"width_cm":14,"height_cm":17,"remote":1,"transport":800,"fuel":100,"surcharge":475,"quote":{"volume":6902,"steps":10,"base":380,"step":42,"transport":800,"fuel":100,"surcharge":475},"original":null,"billed":1375,"expected":1375,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0027","tracking":"NX-41228","zone":"A","grams":1370,"length_cm":44,"width_cm":34,"height_cm":13,"remote":0,"transport":800,"fuel":125,"surcharge":0,"quote":{"volume":19448,"steps":8,"base":380,"step":42,"transport":716,"fuel":90,"surcharge":0},"original":null,"billed":925,"expected":806,"delta":119,"reason":"Mixed","state":"Pending","note":"","version":0},{"line_id":"L-0028","tracking":"NX-41267","zone":"D","grams":3730,"length_cm":30,"width_cm":17,"height_cm":12,"remote":0,"transport":1709,"fuel":214,"surcharge":0,"quote":{"volume":6120,"steps":8,"base":925,"step":98,"transport":1709,"fuel":214,"surcharge":0},"original":null,"billed":1923,"expected":1923,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0029","tracking":"NX-41181","zone":"B","grams":5460,"length_cm":16,"width_cm":28,"height_cm":29,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":12992,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0030","tracking":"NX-41169","zone":"A","grams":5100,"length_cm":55,"width_cm":13,"height_cm":12,"remote":0,"transport":842,"fuel":105,"surcharge":0,"quote":{"volume":8580,"steps":11,"base":380,"step":42,"transport":842,"fuel":105,"surcharge":0},"original":null,"billed":947,"expected":947,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0031","tracking":"NX-41303","zone":"A","grams":2400,"length_cm":47,"width_cm":37,"height_cm":19,"remote":0,"transport":968,"fuel":121,"surcharge":0,"quote":{"volume":33041,"steps":14,"base":380,"step":42,"transport":968,"fuel":121,"surcharge":0},"original":null,"billed":1089,"expected":1089,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0032","tracking":"NX-41310","zone":"C","grams":9070,"length_cm":55,"width_cm":22,"height_cm":20,"remote":0,"transport":2048,"fuel":256,"surcharge":0,"quote":{"volume":24200,"steps":19,"base":680,"step":72,"transport":2048,"fuel":256,"surcharge":0},"original":null,"billed":2304,"expected":2304,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0033","tracking":"NX-41214","zone":"B","grams":8200,"length_cm":51,"width_cm":30,"height_cm":27,"remote":0,"transport":1416,"fuel":177,"surcharge":0,"quote":{"volume":41310,"steps":17,"base":515,"step":53,"transport":1416,"fuel":177,"surcharge":0},"original":null,"billed":1593,"expected":1593,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0034","tracking":"NX-41007","zone":"B","grams":3760,"length_cm":33,"width_cm":31,"height_cm":6,"remote":0,"transport":939,"fuel":117,"surcharge":0,"quote":{"volume":6138,"steps":8,"base":515,"step":53,"transport":939,"fuel":117,"surcharge":0},"original":null,"billed":1056,"expected":1056,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0035","tracking":"NX-41266","zone":"B","grams":6060,"length_cm":51,"width_cm":39,"height_cm":18,"remote":0,"transport":1310,"fuel":164,"surcharge":0,"quote":{"volume":35802,"steps":15,"base":515,"step":53,"transport":1310,"fuel":164,"surcharge":0},"original":null,"billed":1474,"expected":1474,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0036","tracking":"NX-41292","zone":"B","grams":1720,"length_cm":39,"width_cm":24,"height_cm":17,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":15912,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0037","tracking":"NX-41049","zone":"C","grams":2210,"length_cm":46,"width_cm":23,"height_cm":22,"remote":0,"transport":1400,"fuel":175,"surcharge":0,"quote":{"volume":23276,"steps":10,"base":680,"step":72,"transport":1400,"fuel":175,"surcharge":0},"original":null,"billed":1575,"expected":1575,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0038","tracking":"NX-41160","zone":"B","grams":360,"length_cm":40,"width_cm":22,"height_cm":9,"remote":0,"transport":727,"fuel":91,"surcharge":0,"quote":{"volume":7920,"steps":4,"base":515,"step":53,"transport":727,"fuel":91,"surcharge":0},"original":null,"billed":818,"expected":818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0039","tracking":"NX-41103","zone":"A","grams":1180,"length_cm":51,"width_cm":14,"height_cm":15,"remote":0,"transport":590,"fuel":74,"surcharge":0,"quote":{"volume":10710,"steps":5,"base":380,"step":42,"transport":590,"fuel":74,"surcharge":0},"original":null,"billed":664,"expected":664,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0040","tracking":"NX-41077","zone":"B","grams":3080,"length_cm":38,"width_cm":34,"height_cm":11,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":14212,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0041","tracking":"NX-41291","zone":"D","grams":6730,"length_cm":47,"width_cm":34,"height_cm":16,"remote":0,"transport":2297,"fuel":287,"surcharge":0,"quote":{"volume":25568,"steps":14,"base":925,"step":98,"transport":2297,"fuel":287,"surcharge":0},"original":null,"billed":2584,"expected":2584,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0042","tracking":"NX-41065","zone":"C","grams":270,"length_cm":28,"width_cm":13,"height_cm":17,"remote":0,"transport":896,"fuel":112,"surcharge":0,"quote":{"volume":6188,"steps":3,"base":680,"step":72,"transport":896,"fuel":112,"surcharge":0},"original":null,"billed":1008,"expected":1008,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0043","tracking":"NX-41022","zone":"A","grams":2500,"length_cm":27,"width_cm":40,"height_cm":26,"remote":1,"transport":884,"fuel":111,"surcharge":475,"quote":{"volume":28080,"steps":12,"base":380,"step":42,"transport":884,"fuel":111,"surcharge":475},"original":null,"billed":1470,"expected":1470,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0044","tracking":"NX-41176","zone":"C","grams":7590,"length_cm":50,"width_cm":40,"height_cm":29,"remote":0,"transport":2408,"fuel":466,"surcharge":0,"quote":{"volume":58000,"steps":24,"base":680,"step":72,"transport":2408,"fuel":301,"surcharge":0},"original":null,"billed":2874,"expected":2709,"delta":165,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0045","tracking":"NX-41125","zone":"B","grams":2230,"length_cm":15,"width_cm":17,"height_cm":13,"remote":0,"transport":1151,"fuel":98,"surcharge":0,"quote":{"volume":3315,"steps":5,"base":515,"step":53,"transport":780,"fuel":98,"surcharge":0},"original":null,"billed":1249,"expected":878,"delta":371,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0046","tracking":"NX-41013","zone":"B","grams":5590,"length_cm":49,"width_cm":31,"height_cm":15,"remote":0,"transport":1151,"fuel":144,"surcharge":0,"quote":{"volume":22785,"steps":12,"base":515,"step":53,"transport":1151,"fuel":144,"surcharge":0},"original":null,"billed":1295,"expected":1295,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0047","tracking":"NX-41263","zone":"B","grams":3140,"length_cm":50,"width_cm":33,"height_cm":8,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":13200,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0048","tracking":"NX-41250","zone":"B","grams":9010,"length_cm":18,"width_cm":19,"height_cm":19,"remote":1,"transport":1522,"fuel":190,"surcharge":475,"quote":{"volume":6498,"steps":19,"base":515,"step":53,"transport":1522,"fuel":190,"surcharge":475},"original":null,"billed":2187,"expected":2187,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0049","tracking":"NX-41177","zone":"B","grams":3500,"length_cm":24,"width_cm":16,"height_cm":15,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":5760,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0050","tracking":"NX-41145","zone":"D","grams":4330,"length_cm":50,"width_cm":13,"height_cm":25,"remote":0,"transport":1807,"fuel":226,"surcharge":0,"quote":{"volume":16250,"steps":9,"base":925,"step":98,"transport":1807,"fuel":226,"surcharge":0},"original":null,"billed":2033,"expected":2033,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0051","tracking":"NX-41012","zone":"B","grams":1270,"length_cm":31,"width_cm":25,"height_cm":21,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":16275,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0052","tracking":"NX-41030","zone":"D","grams":8790,"length_cm":12,"width_cm":29,"height_cm":13,"remote":0,"transport":2689,"fuel":336,"surcharge":0,"quote":{"volume":4524,"steps":18,"base":925,"step":98,"transport":2689,"fuel":336,"surcharge":0},"original":null,"billed":3025,"expected":3025,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0053","tracking":"NX-41210","zone":"B","grams":7410,"length_cm":21,"width_cm":19,"height_cm":7,"remote":0,"transport":1310,"fuel":164,"surcharge":0,"quote":{"volume":2793,"steps":15,"base":515,"step":53,"transport":1310,"fuel":164,"surcharge":0},"original":null,"billed":1474,"expected":1474,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0054","tracking":"NX-41197","zone":"A","grams":8360,"length_cm":34,"width_cm":24,"height_cm":29,"remote":1,"transport":1094,"fuel":137,"surcharge":475,"quote":{"volume":23664,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":475},"original":null,"billed":1706,"expected":1706,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0055","tracking":"NX-41155","zone":"B","grams":5940,"length_cm":37,"width_cm":19,"height_cm":6,"remote":1,"transport":1151,"fuel":144,"surcharge":475,"quote":{"volume":4218,"steps":12,"base":515,"step":53,"transport":1151,"fuel":144,"surcharge":475},"original":null,"billed":1770,"expected":1770,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0056","tracking":"NX-41223","zone":"C","grams":7510,"length_cm":25,"width_cm":19,"height_cm":24,"remote":0,"transport":1832,"fuel":229,"surcharge":0,"quote":{"volume":11400,"steps":16,"base":680,"step":72,"transport":1832,"fuel":229,"surcharge":0},"original":null,"billed":2061,"expected":2061,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0057","tracking":"NX-41108","zone":"A","grams":1770,"length_cm":46,"width_cm":30,"height_cm":15,"remote":0,"transport":758,"fuel":95,"surcharge":0,"quote":{"volume":20700,"steps":9,"base":380,"step":42,"transport":758,"fuel":95,"surcharge":0},"original":null,"billed":853,"expected":853,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0058","tracking":"NX-41071","zone":"D","grams":8620,"length_cm":55,"width_cm":16,"height_cm":19,"remote":0,"transport":2689,"fuel":336,"surcharge":0,"quote":{"volume":16720,"steps":18,"base":925,"step":98,"transport":2689,"fuel":336,"surcharge":0},"original":null,"billed":3025,"expected":3025,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0059","tracking":"NX-41014","zone":"B","grams":2470,"length_cm":33,"width_cm":40,"height_cm":25,"remote":0,"transport":1257,"fuel":157,"surcharge":0,"quote":{"volume":33000,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1414,"expected":1414,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0060","tracking":"NX-41004","zone":"C","grams":2040,"length_cm":37,"width_cm":35,"height_cm":19,"remote":0,"transport":1400,"fuel":175,"surcharge":0,"quote":{"volume":24605,"steps":10,"base":680,"step":72,"transport":1400,"fuel":175,"surcharge":0},"original":null,"billed":1575,"expected":1575,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0061","tracking":"NX-41220","zone":"C","grams":5550,"length_cm":55,"width_cm":38,"height_cm":25,"remote":0,"transport":2192,"fuel":274,"surcharge":0,"quote":{"volume":52250,"steps":21,"base":680,"step":72,"transport":2192,"fuel":274,"surcharge":0},"original":null,"billed":2466,"expected":2466,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0062","tracking":"NX-41206","zone":"B","grams":2940,"length_cm":46,"width_cm":31,"height_cm":27,"remote":0,"transport":1363,"fuel":170,"surcharge":0,"quote":{"volume":38502,"steps":16,"base":515,"step":53,"transport":1363,"fuel":170,"surcharge":0},"original":null,"billed":1533,"expected":1533,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0063","tracking":"NX-41098","zone":"B","grams":6170,"length_cm":36,"width_cm":38,"height_cm":20,"remote":0,"transport":1204,"fuel":151,"surcharge":0,"quote":{"volume":27360,"steps":13,"base":515,"step":53,"transport":1204,"fuel":151,"surcharge":0},"original":null,"billed":1355,"expected":1355,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0064","tracking":"NX-41302","zone":"B","grams":3150,"length_cm":50,"width_cm":13,"height_cm":10,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":6500,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0065","tracking":"NX-41015","zone":"D","grams":7010,"length_cm":41,"width_cm":24,"height_cm":13,"remote":0,"transport":2395,"fuel":299,"surcharge":0,"quote":{"volume":12792,"steps":15,"base":925,"step":98,"transport":2395,"fuel":299,"surcharge":0},"original":null,"billed":2694,"expected":2694,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0066","tracking":"NX-41286","zone":"A","grams":1330,"length_cm":41,"width_cm":13,"height_cm":21,"remote":1,"transport":590,"fuel":74,"surcharge":475,"quote":{"volume":11193,"steps":5,"base":380,"step":42,"transport":590,"fuel":74,"surcharge":475},"original":null,"billed":1139,"expected":1139,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0067","tracking":"NX-41153","zone":"A","grams":8070,"length_cm":31,"width_cm":33,"height_cm":21,"remote":0,"transport":1094,"fuel":137,"surcharge":0,"quote":{"volume":21483,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1231,"expected":1231,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0068","tracking":"NX-41028","zone":"B","grams":6970,"length_cm":30,"width_cm":39,"height_cm":10,"remote":0,"transport":1257,"fuel":157,"surcharge":0,"quote":{"volume":11700,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1414,"expected":1414,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0069","tracking":"NX-41178","zone":"D","grams":610,"length_cm":37,"width_cm":16,"height_cm":23,"remote":0,"transport":1513,"fuel":189,"surcharge":0,"quote":{"volume":13616,"steps":6,"base":925,"step":98,"transport":1513,"fuel":189,"surcharge":0},"original":null,"billed":1702,"expected":1702,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0070","tracking":"NX-41199","zone":"A","grams":3320,"length_cm":16,"width_cm":40,"height_cm":18,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":11520,"steps":7,"base":380,"step":42,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0071","tracking":"NX-41246","zone":"B","grams":7220,"length_cm":45,"width_cm":21,"height_cm":9,"remote":0,"transport":1310,"fuel":164,"surcharge":0,"quote":{"volume":8505,"steps":15,"base":515,"step":53,"transport":1310,"fuel":164,"surcharge":0},"original":null,"billed":1474,"expected":1474,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0072","tracking":"NX-41048","zone":"D","grams":5510,"length_cm":22,"width_cm":40,"height_cm":22,"remote":0,"transport":2101,"fuel":263,"surcharge":0,"quote":{"volume":19360,"steps":12,"base":925,"step":98,"transport":2101,"fuel":263,"surcharge":0},"original":null,"billed":2364,"expected":2364,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0073","tracking":"NX-41289","zone":"B","grams":3700,"length_cm":46,"width_cm":20,"height_cm":20,"remote":0,"transport":939,"fuel":117,"surcharge":0,"quote":{"volume":18400,"steps":8,"base":515,"step":53,"transport":939,"fuel":117,"surcharge":0},"original":null,"billed":1056,"expected":1056,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0074","tracking":"NX-41260","zone":"C","grams":5500,"length_cm":47,"width_cm":37,"height_cm":8,"remote":0,"transport":1472,"fuel":184,"surcharge":0,"quote":{"volume":13912,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1656,"expected":1656,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0075","tracking":"NX-41170","zone":"C","grams":2540,"length_cm":49,"width_cm":33,"height_cm":11,"remote":0,"transport":1256,"fuel":157,"surcharge":0,"quote":{"volume":17787,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":0},"original":null,"billed":1413,"expected":1413,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0076","tracking":"NX-41093","zone":"D","grams":3670,"length_cm":44,"width_cm":29,"height_cm":24,"remote":0,"transport":2199,"fuel":275,"surcharge":475,"quote":{"volume":30624,"steps":13,"base":925,"step":98,"transport":2199,"fuel":275,"surcharge":0},"original":null,"billed":2949,"expected":2474,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0077","tracking":"NX-41290","zone":"C","grams":610,"length_cm":44,"width_cm":14,"height_cm":21,"remote":1,"transport":1112,"fuel":139,"surcharge":475,"quote":{"volume":12936,"steps":6,"base":680,"step":72,"transport":1112,"fuel":139,"surcharge":475},"original":null,"billed":1726,"expected":1726,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0078","tracking":"NX-41273","zone":"A","grams":5120,"length_cm":19,"width_cm":12,"height_cm":12,"remote":0,"transport":800,"fuel":105,"surcharge":0,"quote":{"volume":2736,"steps":11,"base":380,"step":42,"transport":842,"fuel":105,"surcharge":0},"original":null,"billed":905,"expected":947,"delta":-42,"reason":"Underbilled","state":"Excluded","note":"","version":0},{"line_id":"L-0079","tracking":"NX-41255","zone":"B","grams":2240,"length_cm":53,"width_cm":20,"height_cm":15,"remote":1,"transport":886,"fuel":111,"surcharge":475,"quote":{"volume":15900,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":475},"original":null,"billed":1472,"expected":1472,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0080","tracking":"NX-41106","zone":"A","grams":1740,"length_cm":30,"width_cm":18,"height_cm":5,"remote":0,"transport":674,"fuel":69,"surcharge":0,"quote":{"volume":2700,"steps":4,"base":380,"step":42,"transport":548,"fuel":69,"surcharge":0},"original":null,"billed":743,"expected":617,"delta":126,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0081","tracking":"NX-41144","zone":"D","grams":2840,"length_cm":52,"width_cm":33,"height_cm":25,"remote":0,"transport":2689,"fuel":336,"surcharge":0,"quote":{"volume":42900,"steps":18,"base":925,"step":98,"transport":2689,"fuel":336,"surcharge":0},"original":null,"billed":3025,"expected":3025,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0082","tracking":"NX-41104","zone":"C","grams":1100,"length_cm":35,"width_cm":35,"height_cm":24,"remote":0,"transport":1544,"fuel":193,"surcharge":0,"quote":{"volume":29400,"steps":12,"base":680,"step":72,"transport":1544,"fuel":193,"surcharge":0},"original":null,"billed":1737,"expected":1737,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0083","tracking":"NX-41234","zone":"D","grams":700,"length_cm":48,"width_cm":20,"height_cm":11,"remote":0,"transport":1415,"fuel":177,"surcharge":0,"quote":{"volume":10560,"steps":5,"base":925,"step":98,"transport":1415,"fuel":177,"surcharge":0},"original":null,"billed":1592,"expected":1592,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0084","tracking":"NX-41044","zone":"B","grams":8280,"length_cm":55,"width_cm":18,"height_cm":17,"remote":0,"transport":1416,"fuel":177,"surcharge":0,"quote":{"volume":16830,"steps":17,"base":515,"step":53,"transport":1416,"fuel":177,"surcharge":0},"original":null,"billed":1593,"expected":1593,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0085","tracking":"NX-41171","zone":"D","grams":6690,"length_cm":19,"width_cm":22,"height_cm":19,"remote":0,"transport":2297,"fuel":287,"surcharge":0,"quote":{"volume":7942,"steps":14,"base":925,"step":98,"transport":2297,"fuel":287,"surcharge":0},"original":null,"billed":2584,"expected":2584,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0086","tracking":"NX-41060","zone":"A","grams":3440,"length_cm":52,"width_cm":14,"height_cm":17,"remote":1,"transport":674,"fuel":84,"surcharge":475,"quote":{"volume":12376,"steps":7,"base":380,"step":42,"transport":674,"fuel":84,"surcharge":475},"original":null,"billed":1233,"expected":1233,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0087","tracking":"NX-41179","zone":"A","grams":1130,"length_cm":45,"width_cm":21,"height_cm":26,"remote":0,"transport":800,"fuel":100,"surcharge":0,"quote":{"volume":24570,"steps":10,"base":380,"step":42,"transport":800,"fuel":100,"surcharge":0},"original":null,"billed":900,"expected":900,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0088","tracking":"NX-41229","zone":"B","grams":1990,"length_cm":29,"width_cm":31,"height_cm":16,"remote":0,"transport":833,"fuel":104,"surcharge":0,"quote":{"volume":14384,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":0},"original":null,"billed":937,"expected":937,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0089","tracking":"NX-41188","zone":"A","grams":7130,"length_cm":20,"width_cm":18,"height_cm":9,"remote":1,"transport":1010,"fuel":126,"surcharge":475,"quote":{"volume":3240,"steps":15,"base":380,"step":42,"transport":1010,"fuel":126,"surcharge":475},"original":null,"billed":1611,"expected":1611,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0090","tracking":"NX-41031","zone":"B","grams":3710,"length_cm":17,"width_cm":13,"height_cm":29,"remote":0,"transport":1310,"fuel":117,"surcharge":0,"quote":{"volume":6409,"steps":8,"base":515,"step":53,"transport":939,"fuel":117,"surcharge":0},"original":null,"billed":1427,"expected":1056,"delta":371,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0091","tracking":"NX-41005","zone":"C","grams":3520,"length_cm":44,"width_cm":14,"height_cm":13,"remote":0,"transport":1256,"fuel":157,"surcharge":0,"quote":{"volume":8008,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":0},"original":null,"billed":1413,"expected":1413,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0092","tracking":"NX-41102","zone":"A","grams":5580,"length_cm":55,"width_cm":40,"height_cm":18,"remote":0,"transport":1052,"fuel":132,"surcharge":0,"quote":{"volume":39600,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":null,"billed":1184,"expected":1184,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0093","tracking":"NX-41147","zone":"A","grams":8760,"length_cm":24,"width_cm":23,"height_cm":28,"remote":1,"transport":1136,"fuel":142,"surcharge":475,"quote":{"volume":15456,"steps":18,"base":380,"step":42,"transport":1136,"fuel":142,"surcharge":475},"original":null,"billed":1753,"expected":1753,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0094","tracking":"NX-41061","zone":"D","grams":6790,"length_cm":48,"width_cm":31,"height_cm":19,"remote":0,"transport":2297,"fuel":287,"surcharge":0,"quote":{"volume":28272,"steps":14,"base":925,"step":98,"transport":2297,"fuel":287,"surcharge":0},"original":null,"billed":2584,"expected":2584,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0095","tracking":"NX-41076","zone":"A","grams":3080,"length_cm":16,"width_cm":26,"height_cm":25,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":10400,"steps":7,"base":380,"step":42,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0096","tracking":"NX-41208","zone":"A","grams":6640,"length_cm":49,"width_cm":37,"height_cm":22,"remote":0,"transport":1072,"fuel":112,"surcharge":0,"quote":{"volume":39886,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":null,"billed":1184,"expected":1184,"delta":0,"reason":"Offset","state":"Excluded","note":"","version":0},{"line_id":"L-0097","tracking":"NX-41161","zone":"B","grams":6980,"length_cm":39,"width_cm":18,"height_cm":24,"remote":0,"transport":1257,"fuel":192,"surcharge":0,"quote":{"volume":16848,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1449,"expected":1414,"delta":35,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0098","tracking":"NX-41016","zone":"C","grams":8240,"length_cm":35,"width_cm":29,"height_cm":19,"remote":0,"transport":1904,"fuel":238,"surcharge":0,"quote":{"volume":19285,"steps":17,"base":680,"step":72,"transport":1904,"fuel":238,"surcharge":0},"original":null,"billed":2142,"expected":2142,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0099","tracking":"NX-41083","zone":"D","grams":2300,"length_cm":18,"width_cm":13,"height_cm":12,"remote":0,"transport":1435,"fuel":157,"surcharge":0,"quote":{"volume":2808,"steps":5,"base":925,"step":98,"transport":1415,"fuel":177,"surcharge":0},"original":null,"billed":1592,"expected":1592,"delta":0,"reason":"Offset","state":"Excluded","note":"","version":0},{"line_id":"L-0100","tracking":"NX-41124","zone":"A","grams":4570,"length_cm":17,"width_cm":25,"height_cm":12,"remote":0,"transport":800,"fuel":100,"surcharge":0,"quote":{"volume":5100,"steps":10,"base":380,"step":42,"transport":800,"fuel":100,"surcharge":0},"original":null,"billed":900,"expected":900,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0101","tracking":"NX-41021","zone":"A","grams":3450,"length_cm":13,"width_cm":18,"height_cm":15,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":3510,"steps":7,"base":380,"step":42,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0102","tracking":"NX-41101","zone":"B","grams":4120,"length_cm":26,"width_cm":40,"height_cm":17,"remote":0,"transport":992,"fuel":124,"surcharge":0,"quote":{"volume":17680,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":null,"billed":1116,"expected":1116,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0103","tracking":"NX-41107","zone":"D","grams":4660,"length_cm":18,"width_cm":18,"height_cm":24,"remote":0,"transport":1905,"fuel":238,"surcharge":0,"quote":{"volume":7776,"steps":10,"base":925,"step":98,"transport":1905,"fuel":238,"surcharge":0},"original":null,"billed":2143,"expected":2143,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0104","tracking":"NX-41230","zone":"D","grams":1240,"length_cm":44,"width_cm":29,"height_cm":28,"remote":0,"transport":2395,"fuel":299,"surcharge":0,"quote":{"volume":35728,"steps":15,"base":925,"step":98,"transport":2395,"fuel":299,"surcharge":0},"original":null,"billed":2694,"expected":2694,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0105","tracking":"NX-41218","zone":"B","grams":290,"length_cm":27,"width_cm":29,"height_cm":16,"remote":0,"transport":1204,"fuel":104,"surcharge":0,"quote":{"volume":12528,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":0},"original":null,"billed":1308,"expected":937,"delta":371,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0106","tracking":"NX-41221","zone":"A","grams":2250,"length_cm":38,"width_cm":11,"height_cm":24,"remote":1,"transport":590,"fuel":74,"surcharge":475,"quote":{"volume":10032,"steps":5,"base":380,"step":42,"transport":590,"fuel":74,"surcharge":475},"original":null,"billed":1139,"expected":1139,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0107","tracking":"NX-41213","zone":"C","grams":1570,"length_cm":45,"width_cm":14,"height_cm":26,"remote":0,"transport":1184,"fuel":148,"surcharge":0,"quote":{"volume":16380,"steps":7,"base":680,"step":72,"transport":1184,"fuel":148,"surcharge":0},"original":null,"billed":1332,"expected":1332,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0108","tracking":"NX-41215","zone":"B","grams":5330,"length_cm":27,"width_cm":14,"height_cm":28,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":10584,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0109","tracking":"NX-41087","zone":"A","grams":1350,"length_cm":47,"width_cm":22,"height_cm":12,"remote":0,"transport":590,"fuel":74,"surcharge":0,"quote":{"volume":12408,"steps":5,"base":380,"step":42,"transport":590,"fuel":74,"surcharge":0},"original":null,"billed":664,"expected":664,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0110","tracking":"NX-41284","zone":"B","grams":990,"length_cm":28,"width_cm":11,"height_cm":29,"remote":0,"transport":727,"fuel":91,"surcharge":0,"quote":{"volume":8932,"steps":4,"base":515,"step":53,"transport":727,"fuel":91,"surcharge":0},"original":null,"billed":818,"expected":818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0111","tracking":"NX-41226","zone":"A","grams":2380,"length_cm":14,"width_cm":18,"height_cm":26,"remote":0,"transport":590,"fuel":74,"surcharge":0,"quote":{"volume":6552,"steps":5,"base":380,"step":42,"transport":590,"fuel":74,"surcharge":0},"original":null,"billed":664,"expected":664,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0112","tracking":"NX-41140","zone":"C","grams":1700,"length_cm":49,"width_cm":37,"height_cm":19,"remote":0,"transport":1688,"fuel":211,"surcharge":0,"quote":{"volume":34447,"steps":14,"base":680,"step":72,"transport":1688,"fuel":211,"surcharge":0},"original":null,"billed":1899,"expected":1899,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0113","tracking":"NX-41211","zone":"C","grams":5270,"length_cm":45,"width_cm":28,"height_cm":12,"remote":0,"transport":1472,"fuel":184,"surcharge":0,"quote":{"volume":15120,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1656,"expected":1656,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0114","tracking":"NX-41133","zone":"B","grams":7660,"length_cm":52,"width_cm":30,"height_cm":16,"remote":0,"transport":1363,"fuel":170,"surcharge":0,"quote":{"volume":24960,"steps":16,"base":515,"step":53,"transport":1363,"fuel":170,"surcharge":0},"original":null,"billed":1533,"expected":1533,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0115","tracking":"NX-41202","zone":"C","grams":2840,"length_cm":32,"width_cm":40,"height_cm":21,"remote":0,"transport":1472,"fuel":184,"surcharge":475,"quote":{"volume":26880,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":2131,"expected":1656,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0116","tracking":"NX-41033","zone":"A","grams":3130,"length_cm":17,"width_cm":12,"height_cm":16,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":3264,"steps":7,"base":380,"step":42,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0117","tracking":"NX-41244","zone":"C","grams":4390,"length_cm":14,"width_cm":23,"height_cm":27,"remote":0,"transport":1328,"fuel":166,"surcharge":0,"quote":{"volume":8694,"steps":9,"base":680,"step":72,"transport":1328,"fuel":166,"surcharge":0},"original":null,"billed":1494,"expected":1494,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0118","tracking":"NX-41026","zone":"C","grams":430,"length_cm":37,"width_cm":15,"height_cm":5,"remote":0,"transport":824,"fuel":103,"surcharge":0,"quote":{"volume":2775,"steps":2,"base":680,"step":72,"transport":824,"fuel":103,"surcharge":0},"original":null,"billed":927,"expected":927,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0119","tracking":"NX-41242","zone":"B","grams":4800,"length_cm":49,"width_cm":12,"height_cm":6,"remote":0,"transport":1045,"fuel":131,"surcharge":0,"quote":{"volume":3528,"steps":10,"base":515,"step":53,"transport":1045,"fuel":131,"surcharge":0},"original":null,"billed":1176,"expected":1176,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0120","tracking":"NX-41018","zone":"A","grams":390,"length_cm":38,"width_cm":33,"height_cm":29,"remote":0,"transport":1010,"fuel":126,"surcharge":0,"quote":{"volume":36366,"steps":15,"base":380,"step":42,"transport":1010,"fuel":126,"surcharge":0},"original":null,"billed":1136,"expected":1136,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0121","tracking":"NX-41131","zone":"B","grams":2820,"length_cm":38,"width_cm":15,"height_cm":30,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":17100,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0122","tracking":"NX-41062","zone":"C","grams":6650,"length_cm":23,"width_cm":11,"height_cm":28,"remote":1,"transport":1688,"fuel":211,"surcharge":475,"quote":{"volume":7084,"steps":14,"base":680,"step":72,"transport":1688,"fuel":211,"surcharge":475},"original":null,"billed":2374,"expected":2374,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0123","tracking":"NX-41066","zone":"A","grams":2800,"length_cm":25,"width_cm":34,"height_cm":11,"remote":1,"transport":632,"fuel":79,"surcharge":475,"quote":{"volume":9350,"steps":6,"base":380,"step":42,"transport":632,"fuel":79,"surcharge":475},"original":null,"billed":1186,"expected":1186,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0124","tracking":"NX-41080","zone":"D","grams":9380,"length_cm":51,"width_cm":29,"height_cm":17,"remote":0,"transport":2787,"fuel":348,"surcharge":0,"quote":{"volume":25143,"steps":19,"base":925,"step":98,"transport":2787,"fuel":348,"surcharge":0},"original":null,"billed":3135,"expected":3135,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0125","tracking":"NX-41126","zone":"D","grams":5740,"length_cm":49,"width_cm":39,"height_cm":19,"remote":0,"transport":2395,"fuel":464,"surcharge":0,"quote":{"volume":36309,"steps":15,"base":925,"step":98,"transport":2395,"fuel":299,"surcharge":0},"original":null,"billed":2859,"expected":2694,"delta":165,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0126","tracking":"NX-41142","zone":"A","grams":6880,"length_cm":49,"width_cm":24,"height_cm":26,"remote":0,"transport":968,"fuel":121,"surcharge":0,"quote":{"volume":30576,"steps":14,"base":380,"step":42,"transport":968,"fuel":121,"surcharge":0},"original":null,"billed":1089,"expected":1089,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0127","tracking":"NX-41010","zone":"B","grams":5400,"length_cm":28,"width_cm":35,"height_cm":7,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":6860,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0128","tracking":"NX-41233","zone":"A","grams":6140,"length_cm":41,"width_cm":28,"height_cm":25,"remote":0,"transport":926,"fuel":116,"surcharge":0,"quote":{"volume":28700,"steps":13,"base":380,"step":42,"transport":926,"fuel":116,"surcharge":0},"original":null,"billed":1042,"expected":1042,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0129","tracking":"NX-41095","zone":"C","grams":6340,"length_cm":52,"width_cm":25,"height_cm":6,"remote":0,"transport":1616,"fuel":202,"surcharge":0,"quote":{"volume":7800,"steps":13,"base":680,"step":72,"transport":1616,"fuel":202,"surcharge":0},"original":null,"billed":1818,"expected":1818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0130","tracking":"NX-41148","zone":"B","grams":2630,"length_cm":55,"width_cm":36,"height_cm":21,"remote":0,"transport":1416,"fuel":177,"surcharge":0,"quote":{"volume":41580,"steps":17,"base":515,"step":53,"transport":1416,"fuel":177,"surcharge":0},"original":null,"billed":1593,"expected":1593,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0131","tracking":"NX-41270","zone":"A","grams":3820,"length_cm":36,"width_cm":17,"height_cm":16,"remote":0,"transport":716,"fuel":90,"surcharge":0,"quote":{"volume":9792,"steps":8,"base":380,"step":42,"transport":716,"fuel":90,"surcharge":0},"original":null,"billed":806,"expected":806,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0132","tracking":"NX-41043","zone":"B","grams":5030,"length_cm":24,"width_cm":37,"height_cm":13,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":11544,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0133","tracking":"NX-41078","zone":"A","grams":4230,"length_cm":39,"width_cm":24,"height_cm":14,"remote":0,"transport":758,"fuel":95,"surcharge":0,"quote":{"volume":13104,"steps":9,"base":380,"step":42,"transport":758,"fuel":95,"surcharge":0},"original":null,"billed":853,"expected":853,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0134","tracking":"NX-41232","zone":"B","grams":7050,"length_cm":52,"width_cm":23,"height_cm":16,"remote":0,"transport":1310,"fuel":164,"surcharge":0,"quote":{"volume":19136,"steps":15,"base":515,"step":53,"transport":1310,"fuel":164,"surcharge":0},"original":null,"billed":1474,"expected":1474,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0135","tracking":"NX-41073","zone":"B","grams":3090,"length_cm":49,"width_cm":14,"height_cm":13,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":8918,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0136","tracking":"NX-41261","zone":"C","grams":8610,"length_cm":54,"width_cm":25,"height_cm":8,"remote":0,"transport":1976,"fuel":247,"surcharge":0,"quote":{"volume":10800,"steps":18,"base":680,"step":72,"transport":1976,"fuel":247,"surcharge":0},"original":null,"billed":2223,"expected":2223,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0137","tracking":"NX-41254","zone":"B","grams":3860,"length_cm":52,"width_cm":40,"height_cm":14,"remote":0,"transport":1151,"fuel":144,"surcharge":0,"quote":{"volume":29120,"steps":12,"base":515,"step":53,"transport":1151,"fuel":144,"surcharge":0},"original":null,"billed":1295,"expected":1295,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0138","tracking":"NX-41240","zone":"A","grams":4880,"length_cm":28,"width_cm":36,"height_cm":9,"remote":0,"transport":800,"fuel":100,"surcharge":0,"quote":{"volume":9072,"steps":10,"base":380,"step":42,"transport":800,"fuel":100,"surcharge":0},"original":null,"billed":900,"expected":900,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0139","tracking":"NX-41068","zone":"C","grams":6270,"length_cm":33,"width_cm":11,"height_cm":11,"remote":0,"transport":1616,"fuel":202,"surcharge":0,"quote":{"volume":3993,"steps":13,"base":680,"step":72,"transport":1616,"fuel":202,"surcharge":0},"original":null,"billed":1818,"expected":1818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0140","tracking":"NX-41185","zone":"D","grams":2940,"length_cm":48,"width_cm":30,"height_cm":20,"remote":0,"transport":2101,"fuel":263,"surcharge":0,"quote":{"volume":28800,"steps":12,"base":925,"step":98,"transport":2101,"fuel":263,"surcharge":0},"original":null,"billed":2364,"expected":2364,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0141","tracking":"NX-41262","zone":"C","grams":3620,"length_cm":20,"width_cm":28,"height_cm":24,"remote":0,"transport":1256,"fuel":157,"surcharge":0,"quote":{"volume":13440,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":0},"original":null,"billed":1413,"expected":1413,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0142","tracking":"NX-41119","zone":"C","grams":380,"length_cm":48,"width_cm":17,"height_cm":6,"remote":0,"transport":824,"fuel":103,"surcharge":0,"quote":{"volume":4896,"steps":2,"base":680,"step":72,"transport":824,"fuel":103,"surcharge":0},"original":null,"billed":927,"expected":927,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0143","tracking":"NX-41042","zone":"B","grams":5340,"length_cm":26,"width_cm":30,"height_cm":15,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":11700,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0144","tracking":"NX-41109","zone":"D","grams":900,"length_cm":18,"width_cm":13,"height_cm":28,"remote":0,"transport":1219,"fuel":152,"surcharge":0,"quote":{"volume":6552,"steps":3,"base":925,"step":98,"transport":1219,"fuel":152,"surcharge":0},"original":null,"billed":1371,"expected":1371,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0145","tracking":"NX-41096","zone":"D","grams":7380,"length_cm":34,"width_cm":12,"height_cm":17,"remote":0,"transport":2395,"fuel":299,"surcharge":0,"quote":{"volume":6936,"steps":15,"base":925,"step":98,"transport":2395,"fuel":299,"surcharge":0},"original":null,"billed":2694,"expected":2694,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0146","tracking":"NX-41308","zone":"B","grams":5060,"length_cm":30,"width_cm":22,"height_cm":7,"remote":0,"transport":1257,"fuel":137,"surcharge":0,"quote":{"volume":4620,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1394,"expected":1235,"delta":159,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0147","tracking":"NX-41203","zone":"C","grams":3920,"length_cm":53,"width_cm":23,"height_cm":6,"remote":1,"transport":1256,"fuel":157,"surcharge":475,"quote":{"volume":7314,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":475},"original":null,"billed":1888,"expected":1888,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0148","tracking":"NX-41045","zone":"A","grams":2790,"length_cm":47,"width_cm":21,"height_cm":28,"remote":0,"transport":884,"fuel":111,"surcharge":0,"quote":{"volume":27636,"steps":12,"base":380,"step":42,"transport":884,"fuel":111,"surcharge":0},"original":null,"billed":995,"expected":995,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0149","tracking":"NX-41204","zone":"A","grams":3930,"length_cm":47,"width_cm":14,"height_cm":15,"remote":1,"transport":716,"fuel":90,"surcharge":475,"quote":{"volume":9870,"steps":8,"base":380,"step":42,"transport":716,"fuel":90,"surcharge":475},"original":null,"billed":1281,"expected":1281,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0150","tracking":"NX-41281","zone":"D","grams":7450,"length_cm":30,"width_cm":22,"height_cm":22,"remote":1,"transport":2395,"fuel":299,"surcharge":475,"quote":{"volume":14520,"steps":15,"base":925,"step":98,"transport":2395,"fuel":299,"surcharge":475},"original":null,"billed":3169,"expected":3169,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0151","tracking":"NX-41311","zone":"D","grams":8990,"length_cm":45,"width_cm":22,"height_cm":22,"remote":0,"transport":2689,"fuel":336,"surcharge":0,"quote":{"volume":21780,"steps":18,"base":925,"step":98,"transport":2689,"fuel":336,"surcharge":0},"original":null,"billed":3025,"expected":3025,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0152","tracking":"NX-41053","zone":"B","grams":770,"length_cm":33,"width_cm":20,"height_cm":19,"remote":0,"transport":833,"fuel":104,"surcharge":0,"quote":{"volume":12540,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":0},"original":null,"billed":937,"expected":937,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0153","tracking":"NX-41036","zone":"B","grams":7980,"length_cm":40,"width_cm":37,"height_cm":6,"remote":1,"transport":1628,"fuel":290,"surcharge":475,"quote":{"volume":8880,"steps":16,"base":515,"step":53,"transport":1363,"fuel":170,"surcharge":475},"original":null,"billed":2393,"expected":2008,"delta":385,"reason":"Mixed","state":"Pending","note":"","version":0},{"line_id":"L-0154","tracking":"NX-41025","zone":"C","grams":5290,"length_cm":28,"width_cm":19,"height_cm":23,"remote":0,"transport":1472,"fuel":184,"surcharge":0,"quote":{"volume":12236,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1656,"expected":1656,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0155","tracking":"NX-41006","zone":"A","grams":6370,"length_cm":26,"width_cm":16,"height_cm":12,"remote":0,"transport":926,"fuel":116,"surcharge":0,"quote":{"volume":4992,"steps":13,"base":380,"step":42,"transport":926,"fuel":116,"surcharge":0},"original":null,"billed":1042,"expected":1042,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0156","tracking":"NX-41301","zone":"A","grams":6160,"length_cm":51,"width_cm":38,"height_cm":11,"remote":0,"transport":926,"fuel":116,"surcharge":0,"quote":{"volume":21318,"steps":13,"base":380,"step":42,"transport":926,"fuel":116,"surcharge":0},"original":null,"billed":1042,"expected":1042,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0157","tracking":"NX-41251","zone":"D","grams":6260,"length_cm":19,"width_cm":16,"height_cm":8,"remote":0,"transport":2199,"fuel":275,"surcharge":0,"quote":{"volume":2432,"steps":13,"base":925,"step":98,"transport":2199,"fuel":275,"surcharge":0},"original":null,"billed":2474,"expected":2474,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0158","tracking":"NX-41191","zone":"D","grams":5550,"length_cm":15,"width_cm":17,"height_cm":5,"remote":0,"transport":2101,"fuel":263,"surcharge":0,"quote":{"volume":1275,"steps":12,"base":925,"step":98,"transport":2101,"fuel":263,"surcharge":0},"original":null,"billed":2364,"expected":2364,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0159","tracking":"NX-41194","zone":"B","grams":5670,"length_cm":31,"width_cm":10,"height_cm":15,"remote":1,"transport":1151,"fuel":144,"surcharge":475,"quote":{"volume":4650,"steps":12,"base":515,"step":53,"transport":1151,"fuel":144,"surcharge":475},"original":null,"billed":1770,"expected":1770,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0160","tracking":"NX-41144","zone":"D","grams":2840,"length_cm":52,"width_cm":33,"height_cm":25,"remote":0,"transport":2689,"fuel":336,"surcharge":0,"quote":{"volume":42900,"steps":18,"base":925,"step":98,"transport":2689,"fuel":336,"surcharge":0},"original":"L-0081","billed":3025,"expected":0,"delta":3025,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0161","tracking":"NX-41257","zone":"B","grams":950,"length_cm":38,"width_cm":34,"height_cm":19,"remote":0,"transport":1045,"fuel":131,"surcharge":0,"quote":{"volume":24548,"steps":10,"base":515,"step":53,"transport":1045,"fuel":131,"surcharge":0},"original":null,"billed":1176,"expected":1176,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0162","tracking":"NX-41298","zone":"B","grams":5330,"length_cm":33,"width_cm":39,"height_cm":15,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":19305,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0163","tracking":"NX-41139","zone":"D","grams":7740,"length_cm":44,"width_cm":26,"height_cm":17,"remote":0,"transport":2493,"fuel":312,"surcharge":0,"quote":{"volume":19448,"steps":16,"base":925,"step":98,"transport":2493,"fuel":312,"surcharge":0},"original":null,"billed":2805,"expected":2805,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0164","tracking":"NX-41173","zone":"A","grams":8920,"length_cm":27,"width_cm":38,"height_cm":11,"remote":0,"transport":1136,"fuel":142,"surcharge":0,"quote":{"volume":11286,"steps":18,"base":380,"step":42,"transport":1136,"fuel":142,"surcharge":0},"original":null,"billed":1278,"expected":1278,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0165","tracking":"NX-41183","zone":"B","grams":210,"length_cm":32,"width_cm":33,"height_cm":19,"remote":0,"transport":992,"fuel":124,"surcharge":0,"quote":{"volume":20064,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":null,"billed":1116,"expected":1116,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0166","tracking":"NX-41038","zone":"B","grams":8020,"length_cm":13,"width_cm":38,"height_cm":6,"remote":0,"transport":1416,"fuel":177,"surcharge":0,"quote":{"volume":2964,"steps":17,"base":515,"step":53,"transport":1416,"fuel":177,"surcharge":0},"original":null,"billed":1593,"expected":1593,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0167","tracking":"NX-41245","zone":"A","grams":7710,"length_cm":52,"width_cm":32,"height_cm":22,"remote":0,"transport":1052,"fuel":132,"surcharge":0,"quote":{"volume":36608,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":null,"billed":1184,"expected":1184,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0168","tracking":"NX-41299","zone":"D","grams":2750,"length_cm":28,"width_cm":19,"height_cm":7,"remote":0,"transport":1513,"fuel":189,"surcharge":0,"quote":{"volume":3724,"steps":6,"base":925,"step":98,"transport":1513,"fuel":189,"surcharge":0},"original":null,"billed":1702,"expected":1702,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0169","tracking":"NX-41167","zone":"C","grams":3790,"length_cm":48,"width_cm":40,"height_cm":10,"remote":1,"transport":1256,"fuel":157,"surcharge":475,"quote":{"volume":19200,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":475},"original":null,"billed":1888,"expected":1888,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0170","tracking":"NX-41067","zone":"B","grams":4190,"length_cm":28,"width_cm":21,"height_cm":15,"remote":0,"transport":992,"fuel":124,"surcharge":0,"quote":{"volume":8820,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":null,"billed":1116,"expected":1116,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0171","tracking":"NX-41082","zone":"C","grams":3940,"length_cm":42,"width_cm":39,"height_cm":11,"remote":0,"transport":1256,"fuel":157,"surcharge":0,"quote":{"volume":18018,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":0},"original":null,"billed":1413,"expected":1413,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0172","tracking":"NX-41032","zone":"B","grams":6810,"length_cm":32,"width_cm":15,"height_cm":25,"remote":1,"transport":1257,"fuel":157,"surcharge":475,"quote":{"volume":12000,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":475},"original":null,"billed":1889,"expected":1889,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0173","tracking":"NX-41296","zone":"B","grams":3790,"length_cm":35,"width_cm":34,"height_cm":27,"remote":0,"transport":1204,"fuel":151,"surcharge":0,"quote":{"volume":32130,"steps":13,"base":515,"step":53,"transport":1204,"fuel":151,"surcharge":0},"original":null,"billed":1355,"expected":1355,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0174","tracking":"NX-41089","zone":"C","grams":6790,"length_cm":36,"width_cm":40,"height_cm":8,"remote":0,"transport":1688,"fuel":211,"surcharge":0,"quote":{"volume":11520,"steps":14,"base":680,"step":72,"transport":1688,"fuel":211,"surcharge":0},"original":null,"billed":1899,"expected":1899,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0175","tracking":"NX-41217","zone":"B","grams":6770,"length_cm":20,"width_cm":16,"height_cm":18,"remote":0,"transport":1257,"fuel":157,"surcharge":0,"quote":{"volume":5760,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1414,"expected":1414,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0176","tracking":"NX-41274","zone":"B","grams":6780,"length_cm":20,"width_cm":30,"height_cm":8,"remote":0,"transport":1257,"fuel":157,"surcharge":475,"quote":{"volume":4800,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1889,"expected":1414,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0177","tracking":"NX-41269","zone":"B","grams":250,"length_cm":15,"width_cm":19,"height_cm":10,"remote":0,"transport":621,"fuel":78,"surcharge":0,"quote":{"volume":2850,"steps":2,"base":515,"step":53,"transport":621,"fuel":78,"surcharge":0},"original":null,"billed":699,"expected":699,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0178","tracking":"NX-41129","zone":"B","grams":6450,"length_cm":17,"width_cm":18,"height_cm":14,"remote":0,"transport":1416,"fuel":151,"surcharge":0,"quote":{"volume":4284,"steps":13,"base":515,"step":53,"transport":1204,"fuel":151,"surcharge":0},"original":null,"billed":1567,"expected":1355,"delta":212,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0179","tracking":"NX-41200","zone":"B","grams":8140,"length_cm":21,"width_cm":37,"height_cm":14,"remote":0,"transport":1416,"fuel":177,"surcharge":0,"quote":{"volume":10878,"steps":17,"base":515,"step":53,"transport":1416,"fuel":177,"surcharge":0},"original":null,"billed":1593,"expected":1593,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0180","tracking":"NX-41056","zone":"D","grams":780,"length_cm":32,"width_cm":39,"height_cm":10,"remote":0,"transport":1415,"fuel":177,"surcharge":0,"quote":{"volume":12480,"steps":5,"base":925,"step":98,"transport":1415,"fuel":177,"surcharge":0},"original":null,"billed":1592,"expected":1592,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0181","tracking":"NX-41113","zone":"D","grams":6830,"length_cm":54,"width_cm":31,"height_cm":9,"remote":0,"transport":2297,"fuel":287,"surcharge":0,"quote":{"volume":15066,"steps":14,"base":925,"step":98,"transport":2297,"fuel":287,"surcharge":0},"original":null,"billed":2584,"expected":2584,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0182","tracking":"NX-41127","zone":"B","grams":1030,"length_cm":20,"width_cm":29,"height_cm":22,"remote":0,"transport":833,"fuel":104,"surcharge":0,"quote":{"volume":12760,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":0},"original":null,"billed":937,"expected":937,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0183","tracking":"NX-41105","zone":"B","grams":2130,"length_cm":16,"width_cm":15,"height_cm":23,"remote":0,"transport":780,"fuel":98,"surcharge":0,"quote":{"volume":5520,"steps":5,"base":515,"step":53,"transport":780,"fuel":98,"surcharge":0},"original":null,"billed":878,"expected":878,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0184","tracking":"NX-41312","zone":"C","grams":910,"length_cm":24,"width_cm":33,"height_cm":11,"remote":0,"transport":1184,"fuel":121,"surcharge":0,"quote":{"volume":8712,"steps":4,"base":680,"step":72,"transport":968,"fuel":121,"surcharge":0},"original":null,"billed":1305,"expected":1089,"delta":216,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0185","tracking":"NX-41283","zone":"C","grams":7940,"length_cm":19,"width_cm":17,"height_cm":15,"remote":0,"transport":1832,"fuel":229,"surcharge":0,"quote":{"volume":4845,"steps":16,"base":680,"step":72,"transport":1832,"fuel":229,"surcharge":0},"original":null,"billed":2061,"expected":2061,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0186","tracking":"NX-41216","zone":"A","grams":8250,"length_cm":21,"width_cm":13,"height_cm":12,"remote":0,"transport":1094,"fuel":137,"surcharge":0,"quote":{"volume":3276,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1231,"expected":1231,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0187","tracking":"NX-41282","zone":"B","grams":5750,"length_cm":21,"width_cm":25,"height_cm":11,"remote":0,"transport":1416,"fuel":144,"surcharge":0,"quote":{"volume":5775,"steps":12,"base":515,"step":53,"transport":1151,"fuel":144,"surcharge":0},"original":null,"billed":1560,"expected":1295,"delta":265,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0188","tracking":"NX-41078","zone":"A","grams":4230,"length_cm":39,"width_cm":24,"height_cm":14,"remote":0,"transport":758,"fuel":95,"surcharge":0,"quote":{"volume":13104,"steps":9,"base":380,"step":42,"transport":758,"fuel":95,"surcharge":0},"original":"L-0133","billed":853,"expected":0,"delta":853,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0189","tracking":"NX-41020","zone":"B","grams":260,"length_cm":36,"width_cm":26,"height_cm":13,"remote":1,"transport":780,"fuel":98,"surcharge":475,"quote":{"volume":12168,"steps":5,"base":515,"step":53,"transport":780,"fuel":98,"surcharge":475},"original":null,"billed":1353,"expected":1353,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0190","tracking":"NX-41248","zone":"C","grams":900,"length_cm":35,"width_cm":10,"height_cm":7,"remote":0,"transport":824,"fuel":103,"surcharge":0,"quote":{"volume":2450,"steps":2,"base":680,"step":72,"transport":824,"fuel":103,"surcharge":0},"original":null,"billed":927,"expected":927,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0191","tracking":"NX-41131","zone":"B","grams":2820,"length_cm":38,"width_cm":15,"height_cm":30,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":17100,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":"L-0121","billed":997,"expected":0,"delta":997,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0192","tracking":"NX-41040","zone":"A","grams":5140,"length_cm":13,"width_cm":33,"height_cm":5,"remote":0,"transport":842,"fuel":105,"surcharge":0,"quote":{"volume":2145,"steps":11,"base":380,"step":42,"transport":842,"fuel":105,"surcharge":0},"original":null,"billed":947,"expected":947,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0193","tracking":"NX-41300","zone":"D","grams":5560,"length_cm":17,"width_cm":30,"height_cm":22,"remote":0,"transport":2101,"fuel":263,"surcharge":0,"quote":{"volume":11220,"steps":12,"base":925,"step":98,"transport":2101,"fuel":263,"surcharge":0},"original":null,"billed":2364,"expected":2364,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0194","tracking":"NX-41130","zone":"B","grams":3920,"length_cm":29,"width_cm":26,"height_cm":29,"remote":0,"transport":992,"fuel":124,"surcharge":0,"quote":{"volume":21866,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":null,"billed":1116,"expected":1116,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0195","tracking":"NX-41258","zone":"B","grams":1410,"length_cm":33,"width_cm":12,"height_cm":16,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":6336,"steps":3,"base":515,"step":53,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0196","tracking":"NX-41272","zone":"A","grams":880,"length_cm":18,"width_cm":27,"height_cm":14,"remote":0,"transport":506,"fuel":63,"surcharge":0,"quote":{"volume":6804,"steps":3,"base":380,"step":42,"transport":506,"fuel":63,"surcharge":0},"original":null,"billed":569,"expected":569,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0197","tracking":"NX-41039","zone":"B","grams":4480,"length_cm":13,"width_cm":36,"height_cm":13,"remote":0,"transport":992,"fuel":124,"surcharge":0,"quote":{"volume":6084,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":null,"billed":1116,"expected":1116,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0198","tracking":"NX-41046","zone":"C","grams":1240,"length_cm":23,"width_cm":40,"height_cm":26,"remote":0,"transport":1328,"fuel":175,"surcharge":0,"quote":{"volume":23920,"steps":10,"base":680,"step":72,"transport":1400,"fuel":175,"surcharge":0},"original":null,"billed":1503,"expected":1575,"delta":-72,"reason":"Underbilled","state":"Excluded","note":"","version":0},{"line_id":"L-0199","tracking":"NX-41074","zone":"C","grams":5780,"length_cm":35,"width_cm":22,"height_cm":25,"remote":0,"transport":1544,"fuel":228,"surcharge":0,"quote":{"volume":19250,"steps":12,"base":680,"step":72,"transport":1544,"fuel":193,"surcharge":0},"original":null,"billed":1772,"expected":1737,"delta":35,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0200","tracking":"NX-41094","zone":"B","grams":5650,"length_cm":21,"width_cm":38,"height_cm":24,"remote":0,"transport":1151,"fuel":144,"surcharge":0,"quote":{"volume":19152,"steps":12,"base":515,"step":53,"transport":1151,"fuel":144,"surcharge":0},"original":null,"billed":1295,"expected":1295,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0201","tracking":"NX-41253","zone":"C","grams":9330,"length_cm":12,"width_cm":37,"height_cm":23,"remote":0,"transport":2048,"fuel":421,"surcharge":0,"quote":{"volume":10212,"steps":19,"base":680,"step":72,"transport":2048,"fuel":256,"surcharge":0},"original":null,"billed":2469,"expected":2304,"delta":165,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0202","tracking":"NX-41003","zone":"B","grams":8630,"length_cm":52,"width_cm":28,"height_cm":27,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":39312,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":null,"billed":1653,"expected":1653,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0203","tracking":"NX-41205","zone":"B","grams":6980,"length_cm":14,"width_cm":25,"height_cm":27,"remote":0,"transport":1257,"fuel":157,"surcharge":0,"quote":{"volume":9450,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1414,"expected":1414,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0204","tracking":"NX-41135","zone":"D","grams":7180,"length_cm":34,"width_cm":17,"height_cm":29,"remote":0,"transport":2395,"fuel":299,"surcharge":0,"quote":{"volume":16762,"steps":15,"base":925,"step":98,"transport":2395,"fuel":299,"surcharge":0},"original":null,"billed":2694,"expected":2694,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0205","tracking":"NX-41100","zone":"B","grams":6270,"length_cm":28,"width_cm":28,"height_cm":23,"remote":1,"transport":1204,"fuel":151,"surcharge":475,"quote":{"volume":18032,"steps":13,"base":515,"step":53,"transport":1204,"fuel":151,"surcharge":475},"original":null,"billed":1830,"expected":1830,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0206","tracking":"NX-41249","zone":"A","grams":8380,"length_cm":51,"width_cm":25,"height_cm":15,"remote":0,"transport":1094,"fuel":137,"surcharge":0,"quote":{"volume":19125,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1231,"expected":1231,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0207","tracking":"NX-41296","zone":"B","grams":3790,"length_cm":35,"width_cm":34,"height_cm":27,"remote":0,"transport":1204,"fuel":151,"surcharge":0,"quote":{"volume":32130,"steps":13,"base":515,"step":53,"transport":1204,"fuel":151,"surcharge":0},"original":"L-0173","billed":1355,"expected":0,"delta":1355,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0208","tracking":"NX-41164","zone":"B","grams":8920,"length_cm":41,"width_cm":20,"height_cm":27,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":22140,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":null,"billed":1653,"expected":1653,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0209","tracking":"NX-41138","zone":"B","grams":8780,"length_cm":50,"width_cm":34,"height_cm":9,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":15300,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":null,"billed":1653,"expected":1653,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0210","tracking":"NX-41182","zone":"A","grams":5390,"length_cm":50,"width_cm":26,"height_cm":28,"remote":0,"transport":1010,"fuel":126,"surcharge":0,"quote":{"volume":36400,"steps":15,"base":380,"step":42,"transport":1010,"fuel":126,"surcharge":0},"original":null,"billed":1136,"expected":1136,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0211","tracking":"NX-41224","zone":"C","grams":7230,"length_cm":35,"width_cm":27,"height_cm":7,"remote":0,"transport":1760,"fuel":220,"surcharge":0,"quote":{"volume":6615,"steps":15,"base":680,"step":72,"transport":1760,"fuel":220,"surcharge":0},"original":null,"billed":1980,"expected":1980,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0212","tracking":"NX-41116","zone":"A","grams":3740,"length_cm":12,"width_cm":13,"height_cm":21,"remote":0,"transport":716,"fuel":90,"surcharge":0,"quote":{"volume":3276,"steps":8,"base":380,"step":42,"transport":716,"fuel":90,"surcharge":0},"original":null,"billed":806,"expected":806,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0213","tracking":"NX-41186","zone":"C","grams":990,"length_cm":52,"width_cm":20,"height_cm":18,"remote":0,"transport":1256,"fuel":157,"surcharge":0,"quote":{"volume":18720,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":0},"original":null,"billed":1413,"expected":1413,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0214","tracking":"NX-41059","zone":"A","grams":3640,"length_cm":14,"width_cm":17,"height_cm":22,"remote":0,"transport":716,"fuel":90,"surcharge":0,"quote":{"volume":5236,"steps":8,"base":380,"step":42,"transport":716,"fuel":90,"surcharge":0},"original":null,"billed":806,"expected":806,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0215","tracking":"NX-41041","zone":"B","grams":2200,"length_cm":45,"width_cm":26,"height_cm":6,"remote":0,"transport":886,"fuel":133,"surcharge":0,"quote":{"volume":7020,"steps":5,"base":515,"step":53,"transport":780,"fuel":98,"surcharge":0},"original":null,"billed":1019,"expected":878,"delta":141,"reason":"Mixed","state":"Pending","note":"","version":0},{"line_id":"L-0216","tracking":"NX-41189","zone":"D","grams":3670,"length_cm":19,"width_cm":34,"height_cm":15,"remote":0,"transport":1709,"fuel":214,"surcharge":0,"quote":{"volume":9690,"steps":8,"base":925,"step":98,"transport":1709,"fuel":214,"surcharge":0},"original":null,"billed":1923,"expected":1923,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0217","tracking":"NX-41081","zone":"A","grams":7410,"length_cm":46,"width_cm":19,"height_cm":18,"remote":0,"transport":1010,"fuel":126,"surcharge":0,"quote":{"volume":15732,"steps":15,"base":380,"step":42,"transport":1010,"fuel":126,"surcharge":0},"original":null,"billed":1136,"expected":1136,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0218","tracking":"NX-41079","zone":"A","grams":5100,"length_cm":16,"width_cm":29,"height_cm":6,"remote":0,"transport":842,"fuel":105,"surcharge":0,"quote":{"volume":2784,"steps":11,"base":380,"step":42,"transport":842,"fuel":105,"surcharge":0},"original":null,"billed":947,"expected":947,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0219","tracking":"NX-41237","zone":"B","grams":9070,"length_cm":49,"width_cm":20,"height_cm":19,"remote":0,"transport":1522,"fuel":190,"surcharge":0,"quote":{"volume":18620,"steps":19,"base":515,"step":53,"transport":1522,"fuel":190,"surcharge":0},"original":null,"billed":1712,"expected":1712,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0220","tracking":"NX-41054","zone":"A","grams":540,"length_cm":51,"width_cm":38,"height_cm":20,"remote":0,"transport":1052,"fuel":132,"surcharge":0,"quote":{"volume":38760,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":null,"billed":1184,"expected":1184,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0221","tracking":"NX-41271","zone":"D","grams":5010,"length_cm":13,"width_cm":31,"height_cm":29,"remote":0,"transport":2003,"fuel":250,"surcharge":0,"quote":{"volume":11687,"steps":11,"base":925,"step":98,"transport":2003,"fuel":250,"surcharge":0},"original":null,"billed":2253,"expected":2253,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0222","tracking":"NX-41050","zone":"C","grams":5710,"length_cm":53,"width_cm":11,"height_cm":19,"remote":0,"transport":1544,"fuel":193,"surcharge":0,"quote":{"volume":11077,"steps":12,"base":680,"step":72,"transport":1544,"fuel":193,"surcharge":0},"original":null,"billed":1737,"expected":1737,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0223","tracking":"NX-41002","zone":"A","grams":7750,"length_cm":17,"width_cm":38,"height_cm":15,"remote":0,"transport":1052,"fuel":132,"surcharge":0,"quote":{"volume":9690,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":null,"billed":1184,"expected":1184,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0224","tracking":"NX-41180","zone":"A","grams":8110,"length_cm":46,"width_cm":35,"height_cm":20,"remote":0,"transport":1094,"fuel":137,"surcharge":0,"quote":{"volume":32200,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1231,"expected":1231,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0225","tracking":"NX-41097","zone":"A","grams":7720,"length_cm":19,"width_cm":12,"height_cm":6,"remote":0,"transport":1052,"fuel":132,"surcharge":0,"quote":{"volume":1368,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":null,"billed":1184,"expected":1184,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0226","tracking":"NX-41092","zone":"C","grams":560,"length_cm":55,"width_cm":26,"height_cm":25,"remote":0,"transport":1760,"fuel":220,"surcharge":0,"quote":{"volume":35750,"steps":15,"base":680,"step":72,"transport":1760,"fuel":220,"surcharge":0},"original":null,"billed":1980,"expected":1980,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0227","tracking":"NX-41019","zone":"A","grams":6750,"length_cm":15,"width_cm":20,"height_cm":8,"remote":1,"transport":968,"fuel":121,"surcharge":950,"quote":{"volume":2400,"steps":14,"base":380,"step":42,"transport":968,"fuel":121,"surcharge":475},"original":null,"billed":2039,"expected":1564,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0228","tracking":"NX-41293","zone":"A","grams":8410,"length_cm":22,"width_cm":13,"height_cm":5,"remote":0,"transport":1388,"fuel":137,"surcharge":0,"quote":{"volume":1430,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1525,"expected":1231,"delta":294,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0229","tracking":"NX-41055","zone":"A","grams":7290,"length_cm":31,"width_cm":39,"height_cm":5,"remote":0,"transport":1010,"fuel":126,"surcharge":0,"quote":{"volume":6045,"steps":15,"base":380,"step":42,"transport":1010,"fuel":126,"surcharge":0},"original":null,"billed":1136,"expected":1136,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0230","tracking":"NX-41111","zone":"B","grams":9330,"length_cm":47,"width_cm":40,"height_cm":29,"remote":0,"transport":1681,"fuel":210,"surcharge":0,"quote":{"volume":54520,"steps":22,"base":515,"step":53,"transport":1681,"fuel":210,"surcharge":0},"original":null,"billed":1891,"expected":1891,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0231","tracking":"NX-41132","zone":"B","grams":4780,"length_cm":27,"width_cm":20,"height_cm":9,"remote":0,"transport":1045,"fuel":131,"surcharge":0,"quote":{"volume":4860,"steps":10,"base":515,"step":53,"transport":1045,"fuel":131,"surcharge":0},"original":null,"billed":1176,"expected":1176,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0232","tracking":"NX-41069","zone":"B","grams":9430,"length_cm":39,"width_cm":18,"height_cm":23,"remote":0,"transport":1522,"fuel":190,"surcharge":0,"quote":{"volume":16146,"steps":19,"base":515,"step":53,"transport":1522,"fuel":190,"surcharge":0},"original":null,"billed":1712,"expected":1712,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0233","tracking":"NX-41001","zone":"B","grams":5250,"length_cm":14,"width_cm":12,"height_cm":17,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":2856,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0234","tracking":"NX-41294","zone":"B","grams":8130,"length_cm":48,"width_cm":15,"height_cm":19,"remote":0,"transport":1416,"fuel":177,"surcharge":0,"quote":{"volume":13680,"steps":17,"base":515,"step":53,"transport":1416,"fuel":177,"surcharge":0},"original":null,"billed":1593,"expected":1593,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0235","tracking":"NX-41122","zone":"B","grams":8990,"length_cm":16,"width_cm":33,"height_cm":21,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":11088,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":null,"billed":1653,"expected":1653,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0236","tracking":"NX-41120","zone":"A","grams":720,"length_cm":50,"width_cm":22,"height_cm":26,"remote":0,"transport":884,"fuel":111,"surcharge":0,"quote":{"volume":28600,"steps":12,"base":380,"step":42,"transport":884,"fuel":111,"surcharge":0},"original":null,"billed":995,"expected":995,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0237","tracking":"NX-41264","zone":"B","grams":6160,"length_cm":25,"width_cm":25,"height_cm":23,"remote":0,"transport":1204,"fuel":151,"surcharge":0,"quote":{"volume":14375,"steps":13,"base":515,"step":53,"transport":1204,"fuel":151,"surcharge":0},"original":null,"billed":1355,"expected":1355,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0238","tracking":"NX-41017","zone":"A","grams":3120,"length_cm":17,"width_cm":27,"height_cm":28,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":12852,"steps":7,"base":380,"step":42,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0239","tracking":"NX-41195","zone":"D","grams":7510,"length_cm":26,"width_cm":16,"height_cm":26,"remote":1,"transport":2493,"fuel":312,"surcharge":475,"quote":{"volume":10816,"steps":16,"base":925,"step":98,"transport":2493,"fuel":312,"surcharge":475},"original":null,"billed":3280,"expected":3280,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0240","tracking":"NX-41184","zone":"B","grams":640,"length_cm":19,"width_cm":14,"height_cm":20,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":5320,"steps":3,"base":515,"step":53,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0241","tracking":"NX-41212","zone":"A","grams":1570,"length_cm":23,"width_cm":31,"height_cm":17,"remote":0,"transport":590,"fuel":74,"surcharge":0,"quote":{"volume":12121,"steps":5,"base":380,"step":42,"transport":590,"fuel":74,"surcharge":0},"original":null,"billed":664,"expected":664,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0242","tracking":"NX-41183","zone":"B","grams":210,"length_cm":32,"width_cm":33,"height_cm":19,"remote":0,"transport":992,"fuel":124,"surcharge":0,"quote":{"volume":20064,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":0},"original":"L-0165","billed":1116,"expected":0,"delta":1116,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0243","tracking":"NX-41198","zone":"B","grams":8690,"length_cm":42,"width_cm":20,"height_cm":26,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":21840,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":null,"billed":1653,"expected":1653,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0244","tracking":"NX-41219","zone":"C","grams":6330,"length_cm":53,"width_cm":37,"height_cm":10,"remote":0,"transport":1616,"fuel":202,"surcharge":0,"quote":{"volume":19610,"steps":13,"base":680,"step":72,"transport":1616,"fuel":202,"surcharge":0},"original":null,"billed":1818,"expected":1818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0245","tracking":"NX-41114","zone":"B","grams":1960,"length_cm":27,"width_cm":10,"height_cm":6,"remote":0,"transport":833,"fuel":91,"surcharge":0,"quote":{"volume":1620,"steps":4,"base":515,"step":53,"transport":727,"fuel":91,"surcharge":0},"original":null,"billed":924,"expected":818,"delta":106,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0246","tracking":"NX-41175","zone":"C","grams":7270,"length_cm":31,"width_cm":31,"height_cm":9,"remote":1,"transport":2120,"fuel":220,"surcharge":475,"quote":{"volume":8649,"steps":15,"base":680,"step":72,"transport":1760,"fuel":220,"surcharge":475},"original":null,"billed":2815,"expected":2455,"delta":360,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0247","tracking":"NX-41287","zone":"D","grams":5990,"length_cm":46,"width_cm":19,"height_cm":28,"remote":0,"transport":2101,"fuel":263,"surcharge":475,"quote":{"volume":24472,"steps":12,"base":925,"step":98,"transport":2101,"fuel":263,"surcharge":0},"original":null,"billed":2839,"expected":2364,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0248","tracking":"NX-41057","zone":"B","grams":6930,"length_cm":41,"width_cm":30,"height_cm":11,"remote":0,"transport":1204,"fuel":157,"surcharge":0,"quote":{"volume":13530,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1361,"expected":1414,"delta":-53,"reason":"Underbilled","state":"Excluded","note":"","version":0},{"line_id":"L-0249","tracking":"NX-41047","zone":"C","grams":8160,"length_cm":20,"width_cm":25,"height_cm":29,"remote":0,"transport":1904,"fuel":238,"surcharge":0,"quote":{"volume":14500,"steps":17,"base":680,"step":72,"transport":1904,"fuel":238,"surcharge":0},"original":null,"billed":2142,"expected":2142,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0250","tracking":"NX-41277","zone":"D","grams":8900,"length_cm":13,"width_cm":10,"height_cm":27,"remote":0,"transport":2689,"fuel":456,"surcharge":0,"quote":{"volume":3510,"steps":18,"base":925,"step":98,"transport":2689,"fuel":336,"surcharge":0},"original":null,"billed":3145,"expected":3025,"delta":120,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0251","tracking":"NX-41238","zone":"B","grams":2940,"length_cm":12,"width_cm":26,"height_cm":25,"remote":1,"transport":833,"fuel":104,"surcharge":475,"quote":{"volume":7800,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":475},"original":null,"billed":1412,"expected":1412,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0252","tracking":"NX-41166","zone":"B","grams":8930,"length_cm":53,"width_cm":23,"height_cm":26,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":31694,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":null,"billed":1653,"expected":1653,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0253","tracking":"NX-41225","zone":"B","grams":9060,"length_cm":46,"width_cm":16,"height_cm":6,"remote":0,"transport":1522,"fuel":190,"surcharge":0,"quote":{"volume":4416,"steps":19,"base":515,"step":53,"transport":1522,"fuel":190,"surcharge":0},"original":null,"billed":1712,"expected":1712,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0254","tracking":"NX-41058","zone":"B","grams":7910,"length_cm":43,"width_cm":19,"height_cm":7,"remote":0,"transport":1310,"fuel":170,"surcharge":0,"quote":{"volume":5719,"steps":16,"base":515,"step":53,"transport":1363,"fuel":170,"surcharge":0},"original":null,"billed":1480,"expected":1533,"delta":-53,"reason":"Underbilled","state":"Excluded","note":"","version":0},{"line_id":"L-0255","tracking":"NX-41236","zone":"C","grams":770,"length_cm":26,"width_cm":36,"height_cm":15,"remote":1,"transport":1112,"fuel":139,"surcharge":475,"quote":{"volume":14040,"steps":6,"base":680,"step":72,"transport":1112,"fuel":139,"surcharge":475},"original":null,"billed":1726,"expected":1726,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0256","tracking":"NX-41023","zone":"B","grams":610,"length_cm":43,"width_cm":28,"height_cm":25,"remote":0,"transport":1204,"fuel":151,"surcharge":0,"quote":{"volume":30100,"steps":13,"base":515,"step":53,"transport":1204,"fuel":151,"surcharge":0},"original":null,"billed":1355,"expected":1355,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0257","tracking":"NX-41075","zone":"C","grams":1330,"length_cm":52,"width_cm":26,"height_cm":28,"remote":0,"transport":1832,"fuel":229,"surcharge":0,"quote":{"volume":37856,"steps":16,"base":680,"step":72,"transport":1832,"fuel":229,"surcharge":0},"original":null,"billed":2061,"expected":2061,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0258","tracking":"NX-41024","zone":"A","grams":1580,"length_cm":32,"width_cm":15,"height_cm":15,"remote":0,"transport":548,"fuel":69,"surcharge":0,"quote":{"volume":7200,"steps":4,"base":380,"step":42,"transport":548,"fuel":69,"surcharge":0},"original":null,"billed":617,"expected":617,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0259","tracking":"NX-41156","zone":"C","grams":6480,"length_cm":35,"width_cm":38,"height_cm":10,"remote":0,"transport":1616,"fuel":202,"surcharge":0,"quote":{"volume":13300,"steps":13,"base":680,"step":72,"transport":1616,"fuel":202,"surcharge":0},"original":null,"billed":1818,"expected":1818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0260","tracking":"NX-41305","zone":"C","grams":5280,"length_cm":20,"width_cm":27,"height_cm":30,"remote":0,"transport":1472,"fuel":184,"surcharge":0,"quote":{"volume":16200,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1656,"expected":1656,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0261","tracking":"NX-41085","zone":"C","grams":6390,"length_cm":20,"width_cm":19,"height_cm":14,"remote":0,"transport":1832,"fuel":202,"surcharge":0,"quote":{"volume":5320,"steps":13,"base":680,"step":72,"transport":1616,"fuel":202,"surcharge":0},"original":null,"billed":2034,"expected":1818,"delta":216,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0262","tracking":"NX-41193","zone":"C","grams":5220,"length_cm":12,"width_cm":22,"height_cm":29,"remote":0,"transport":1472,"fuel":349,"surcharge":0,"quote":{"volume":7656,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1821,"expected":1656,"delta":165,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0263","tracking":"NX-41162","zone":"A","grams":5670,"length_cm":43,"width_cm":29,"height_cm":13,"remote":0,"transport":842,"fuel":111,"surcharge":0,"quote":{"volume":16211,"steps":12,"base":380,"step":42,"transport":884,"fuel":111,"surcharge":0},"original":null,"billed":953,"expected":995,"delta":-42,"reason":"Underbilled","state":"Excluded","note":"","version":0},{"line_id":"L-0264","tracking":"NX-41288","zone":"B","grams":7390,"length_cm":16,"width_cm":33,"height_cm":14,"remote":0,"transport":1310,"fuel":164,"surcharge":0,"quote":{"volume":7392,"steps":15,"base":515,"step":53,"transport":1310,"fuel":164,"surcharge":0},"original":null,"billed":1474,"expected":1474,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0265","tracking":"NX-41304","zone":"C","grams":2550,"length_cm":12,"width_cm":22,"height_cm":29,"remote":1,"transport":1112,"fuel":139,"surcharge":475,"quote":{"volume":7656,"steps":6,"base":680,"step":72,"transport":1112,"fuel":139,"surcharge":475},"original":null,"billed":1726,"expected":1726,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0266","tracking":"NX-41091","zone":"A","grams":6470,"length_cm":23,"width_cm":36,"height_cm":10,"remote":0,"transport":926,"fuel":116,"surcharge":0,"quote":{"volume":8280,"steps":13,"base":380,"step":42,"transport":926,"fuel":116,"surcharge":0},"original":null,"billed":1042,"expected":1042,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0267","tracking":"NX-41166","zone":"B","grams":8930,"length_cm":53,"width_cm":23,"height_cm":26,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":31694,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":"L-0252","billed":1653,"expected":0,"delta":1653,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0268","tracking":"NX-41149","zone":"A","grams":9410,"length_cm":31,"width_cm":14,"height_cm":10,"remote":0,"transport":1178,"fuel":147,"surcharge":0,"quote":{"volume":4340,"steps":19,"base":380,"step":42,"transport":1178,"fuel":147,"surcharge":0},"original":null,"billed":1325,"expected":1325,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0269","tracking":"NX-41146","zone":"A","grams":5670,"length_cm":52,"width_cm":19,"height_cm":23,"remote":0,"transport":884,"fuel":111,"surcharge":0,"quote":{"volume":22724,"steps":12,"base":380,"step":42,"transport":884,"fuel":111,"surcharge":0},"original":null,"billed":995,"expected":995,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0270","tracking":"NX-41037","zone":"A","grams":4750,"length_cm":34,"width_cm":22,"height_cm":7,"remote":0,"transport":800,"fuel":100,"surcharge":0,"quote":{"volume":5236,"steps":10,"base":380,"step":42,"transport":800,"fuel":100,"surcharge":0},"original":null,"billed":900,"expected":900,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0271","tracking":"NX-41245","zone":"A","grams":7710,"length_cm":52,"width_cm":32,"height_cm":22,"remote":0,"transport":1052,"fuel":132,"surcharge":0,"quote":{"volume":36608,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":"L-0167","billed":1184,"expected":0,"delta":1184,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0272","tracking":"NX-41103","zone":"A","grams":1180,"length_cm":51,"width_cm":14,"height_cm":15,"remote":0,"transport":590,"fuel":74,"surcharge":0,"quote":{"volume":10710,"steps":5,"base":380,"step":42,"transport":590,"fuel":74,"surcharge":0},"original":"L-0039","billed":664,"expected":0,"delta":664,"reason":"Duplicate","state":"Pending","note":"","version":0},{"line_id":"L-0273","tracking":"NX-41151","zone":"C","grams":7120,"length_cm":47,"width_cm":31,"height_cm":22,"remote":1,"transport":1760,"fuel":220,"surcharge":475,"quote":{"volume":32054,"steps":15,"base":680,"step":72,"transport":1760,"fuel":220,"surcharge":475},"original":null,"billed":2455,"expected":2455,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0274","tracking":"NX-41172","zone":"B","grams":4740,"length_cm":20,"width_cm":23,"height_cm":5,"remote":0,"transport":1045,"fuel":131,"surcharge":0,"quote":{"volume":2300,"steps":10,"base":515,"step":53,"transport":1045,"fuel":131,"surcharge":0},"original":null,"billed":1176,"expected":1176,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0275","tracking":"NX-41088","zone":"A","grams":8550,"length_cm":19,"width_cm":14,"height_cm":9,"remote":0,"transport":1136,"fuel":142,"surcharge":0,"quote":{"volume":2394,"steps":18,"base":380,"step":42,"transport":1136,"fuel":142,"surcharge":0},"original":null,"billed":1278,"expected":1278,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0276","tracking":"NX-41241","zone":"C","grams":6820,"length_cm":17,"width_cm":16,"height_cm":28,"remote":0,"transport":2120,"fuel":211,"surcharge":0,"quote":{"volume":7616,"steps":14,"base":680,"step":72,"transport":1688,"fuel":211,"surcharge":0},"original":null,"billed":2331,"expected":1899,"delta":432,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0277","tracking":"NX-41231","zone":"A","grams":7920,"length_cm":12,"width_cm":13,"height_cm":10,"remote":0,"transport":1052,"fuel":132,"surcharge":0,"quote":{"volume":1560,"steps":16,"base":380,"step":42,"transport":1052,"fuel":132,"surcharge":0},"original":null,"billed":1184,"expected":1184,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0278","tracking":"NX-41011","zone":"D","grams":8780,"length_cm":18,"width_cm":19,"height_cm":9,"remote":0,"transport":3277,"fuel":501,"surcharge":0,"quote":{"volume":3078,"steps":18,"base":925,"step":98,"transport":2689,"fuel":336,"surcharge":0},"original":null,"billed":3778,"expected":3025,"delta":753,"reason":"Mixed","state":"Pending","note":"","version":0},{"line_id":"L-0279","tracking":"NX-41280","zone":"C","grams":2310,"length_cm":53,"width_cm":15,"height_cm":28,"remote":1,"transport":1328,"fuel":166,"surcharge":475,"quote":{"volume":22260,"steps":9,"base":680,"step":72,"transport":1328,"fuel":166,"surcharge":475},"original":null,"billed":1969,"expected":1969,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0280","tracking":"NX-41128","zone":"C","grams":1460,"length_cm":38,"width_cm":40,"height_cm":12,"remote":1,"transport":1256,"fuel":157,"surcharge":475,"quote":{"volume":18240,"steps":8,"base":680,"step":72,"transport":1256,"fuel":157,"surcharge":475},"original":null,"billed":1888,"expected":1888,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0281","tracking":"NX-41064","zone":"C","grams":8550,"length_cm":53,"width_cm":25,"height_cm":17,"remote":1,"transport":1976,"fuel":247,"surcharge":475,"quote":{"volume":22525,"steps":18,"base":680,"step":72,"transport":1976,"fuel":247,"surcharge":475},"original":null,"billed":2698,"expected":2698,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0282","tracking":"NX-41157","zone":"D","grams":4120,"length_cm":14,"width_cm":14,"height_cm":9,"remote":0,"transport":1807,"fuel":226,"surcharge":0,"quote":{"volume":1764,"steps":9,"base":925,"step":98,"transport":1807,"fuel":226,"surcharge":0},"original":null,"billed":2033,"expected":2033,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0283","tracking":"NX-41123","zone":"C","grams":5740,"length_cm":19,"width_cm":32,"height_cm":27,"remote":0,"transport":1544,"fuel":193,"surcharge":0,"quote":{"volume":16416,"steps":12,"base":680,"step":72,"transport":1544,"fuel":193,"surcharge":0},"original":null,"billed":1737,"expected":1737,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0284","tracking":"NX-41163","zone":"B","grams":3530,"length_cm":38,"width_cm":23,"height_cm":26,"remote":0,"transport":1045,"fuel":131,"surcharge":0,"quote":{"volume":22724,"steps":10,"base":515,"step":53,"transport":1045,"fuel":131,"surcharge":0},"original":null,"billed":1176,"expected":1176,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0285","tracking":"NX-41086","zone":"A","grams":1930,"length_cm":36,"width_cm":38,"height_cm":12,"remote":1,"transport":674,"fuel":84,"surcharge":475,"quote":{"volume":16416,"steps":7,"base":380,"step":42,"transport":674,"fuel":84,"surcharge":475},"original":null,"billed":1233,"expected":1233,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0286","tracking":"NX-41134","zone":"B","grams":2930,"length_cm":15,"width_cm":34,"height_cm":28,"remote":0,"transport":939,"fuel":104,"surcharge":0,"quote":{"volume":14280,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":0},"original":null,"billed":1043,"expected":937,"delta":106,"reason":"Transport","state":"Pending","note":"","version":0},{"line_id":"L-0287","tracking":"NX-41247","zone":"D","grams":4590,"length_cm":32,"width_cm":27,"height_cm":22,"remote":0,"transport":1905,"fuel":403,"surcharge":0,"quote":{"volume":19008,"steps":10,"base":925,"step":98,"transport":1905,"fuel":238,"surcharge":0},"original":null,"billed":2308,"expected":2143,"delta":165,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0288","tracking":"NX-41192","zone":"B","grams":3250,"length_cm":17,"width_cm":13,"height_cm":25,"remote":0,"transport":886,"fuel":111,"surcharge":0,"quote":{"volume":5525,"steps":7,"base":515,"step":53,"transport":886,"fuel":111,"surcharge":0},"original":null,"billed":997,"expected":997,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0289","tracking":"NX-41072","zone":"C","grams":150,"length_cm":27,"width_cm":34,"height_cm":16,"remote":1,"transport":1112,"fuel":139,"surcharge":475,"quote":{"volume":14688,"steps":6,"base":680,"step":72,"transport":1112,"fuel":139,"surcharge":475},"original":null,"billed":1726,"expected":1726,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0290","tracking":"NX-41112","zone":"B","grams":7850,"length_cm":46,"width_cm":38,"height_cm":29,"remote":0,"transport":1628,"fuel":204,"surcharge":0,"quote":{"volume":50692,"steps":21,"base":515,"step":53,"transport":1628,"fuel":204,"surcharge":0},"original":null,"billed":1832,"expected":1832,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0291","tracking":"NX-41285","zone":"A","grams":8040,"length_cm":28,"width_cm":28,"height_cm":15,"remote":0,"transport":1094,"fuel":137,"surcharge":0,"quote":{"volume":11760,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1231,"expected":1231,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0292","tracking":"NX-41165","zone":"C","grams":490,"length_cm":34,"width_cm":25,"height_cm":6,"remote":0,"transport":896,"fuel":112,"surcharge":475,"quote":{"volume":5100,"steps":3,"base":680,"step":72,"transport":896,"fuel":112,"surcharge":0},"original":null,"billed":1483,"expected":1008,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0293","tracking":"NX-41034","zone":"C","grams":5330,"length_cm":33,"width_cm":40,"height_cm":20,"remote":0,"transport":1472,"fuel":184,"surcharge":0,"quote":{"volume":26400,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1656,"expected":1656,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0294","tracking":"NX-41259","zone":"C","grams":4180,"length_cm":35,"width_cm":21,"height_cm":20,"remote":0,"transport":1328,"fuel":166,"surcharge":0,"quote":{"volume":14700,"steps":9,"base":680,"step":72,"transport":1328,"fuel":166,"surcharge":0},"original":null,"billed":1494,"expected":1494,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0295","tracking":"NX-41009","zone":"D","grams":270,"length_cm":27,"width_cm":31,"height_cm":20,"remote":0,"transport":1611,"fuel":201,"surcharge":0,"quote":{"volume":16740,"steps":7,"base":925,"step":98,"transport":1611,"fuel":201,"surcharge":0},"original":null,"billed":1812,"expected":1812,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0296","tracking":"NX-41187","zone":"C","grams":1930,"length_cm":41,"width_cm":28,"height_cm":7,"remote":0,"transport":968,"fuel":121,"surcharge":0,"quote":{"volume":8036,"steps":4,"base":680,"step":72,"transport":968,"fuel":121,"surcharge":0},"original":null,"billed":1089,"expected":1089,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0297","tracking":"NX-41136","zone":"B","grams":8840,"length_cm":39,"width_cm":30,"height_cm":5,"remote":0,"transport":1469,"fuel":184,"surcharge":0,"quote":{"volume":5850,"steps":18,"base":515,"step":53,"transport":1469,"fuel":184,"surcharge":0},"original":null,"billed":1653,"expected":1653,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0298","tracking":"NX-41279","zone":"B","grams":2000,"length_cm":26,"width_cm":14,"height_cm":6,"remote":0,"transport":727,"fuel":91,"surcharge":0,"quote":{"volume":2184,"steps":4,"base":515,"step":53,"transport":727,"fuel":91,"surcharge":0},"original":null,"billed":818,"expected":818,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0299","tracking":"NX-41190","zone":"C","grams":3400,"length_cm":28,"width_cm":26,"height_cm":16,"remote":0,"transport":1184,"fuel":148,"surcharge":0,"quote":{"volume":11648,"steps":7,"base":680,"step":72,"transport":1184,"fuel":148,"surcharge":0},"original":null,"billed":1332,"expected":1332,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0300","tracking":"NX-41121","zone":"A","grams":1530,"length_cm":38,"width_cm":36,"height_cm":5,"remote":0,"transport":548,"fuel":69,"surcharge":0,"quote":{"volume":6840,"steps":4,"base":380,"step":42,"transport":548,"fuel":69,"surcharge":0},"original":null,"billed":617,"expected":617,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0301","tracking":"NX-41159","zone":"B","grams":3800,"length_cm":34,"width_cm":18,"height_cm":29,"remote":0,"transport":939,"fuel":117,"surcharge":0,"quote":{"volume":17748,"steps":8,"base":515,"step":53,"transport":939,"fuel":117,"surcharge":0},"original":null,"billed":1056,"expected":1056,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0302","tracking":"NX-41265","zone":"A","grams":5820,"length_cm":22,"width_cm":19,"height_cm":26,"remote":0,"transport":884,"fuel":111,"surcharge":0,"quote":{"volume":10868,"steps":12,"base":380,"step":42,"transport":884,"fuel":111,"surcharge":0},"original":null,"billed":995,"expected":995,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0303","tracking":"NX-41207","zone":"C","grams":8240,"length_cm":47,"width_cm":12,"height_cm":17,"remote":0,"transport":1904,"fuel":238,"surcharge":0,"quote":{"volume":9588,"steps":17,"base":680,"step":72,"transport":1904,"fuel":238,"surcharge":0},"original":null,"billed":2142,"expected":2142,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0304","tracking":"NX-41222","zone":"B","grams":6840,"length_cm":42,"width_cm":37,"height_cm":15,"remote":0,"transport":1257,"fuel":157,"surcharge":0,"quote":{"volume":23310,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":0},"original":null,"billed":1414,"expected":1414,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0305","tracking":"NX-41158","zone":"A","grams":8470,"length_cm":19,"width_cm":30,"height_cm":8,"remote":0,"transport":1094,"fuel":137,"surcharge":475,"quote":{"volume":4560,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1706,"expected":1231,"delta":475,"reason":"Surcharge","state":"Pending","note":"","version":0},{"line_id":"L-0306","tracking":"NX-41035","zone":"B","grams":4060,"length_cm":49,"width_cm":35,"height_cm":8,"remote":1,"transport":992,"fuel":124,"surcharge":475,"quote":{"volume":13720,"steps":9,"base":515,"step":53,"transport":992,"fuel":124,"surcharge":475},"original":null,"billed":1591,"expected":1591,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0307","tracking":"NX-41110","zone":"C","grams":9390,"length_cm":36,"width_cm":32,"height_cm":7,"remote":0,"transport":2048,"fuel":256,"surcharge":0,"quote":{"volume":8064,"steps":19,"base":680,"step":72,"transport":2048,"fuel":256,"surcharge":0},"original":null,"billed":2304,"expected":2304,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0308","tracking":"NX-41137","zone":"A","grams":3960,"length_cm":45,"width_cm":34,"height_cm":27,"remote":0,"transport":1094,"fuel":172,"surcharge":0,"quote":{"volume":41310,"steps":17,"base":380,"step":42,"transport":1094,"fuel":137,"surcharge":0},"original":null,"billed":1266,"expected":1231,"delta":35,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0309","tracking":"NX-41070","zone":"B","grams":1040,"length_cm":51,"width_cm":14,"height_cm":19,"remote":1,"transport":833,"fuel":104,"surcharge":475,"quote":{"volume":13566,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":475},"original":null,"billed":1412,"expected":1412,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0310","tracking":"NX-41052","zone":"B","grams":1380,"length_cm":31,"width_cm":20,"height_cm":7,"remote":0,"transport":674,"fuel":84,"surcharge":0,"quote":{"volume":4340,"steps":3,"base":515,"step":53,"transport":674,"fuel":84,"surcharge":0},"original":null,"billed":758,"expected":758,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0311","tracking":"NX-41209","zone":"B","grams":6660,"length_cm":49,"width_cm":21,"height_cm":8,"remote":1,"transport":1257,"fuel":157,"surcharge":475,"quote":{"volume":8232,"steps":14,"base":515,"step":53,"transport":1257,"fuel":157,"surcharge":475},"original":null,"billed":1889,"expected":1889,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0312","tracking":"NX-41029","zone":"B","grams":2790,"length_cm":22,"width_cm":11,"height_cm":10,"remote":0,"transport":833,"fuel":104,"surcharge":0,"quote":{"volume":2420,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":0},"original":null,"billed":937,"expected":937,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0313","tracking":"NX-41063","zone":"B","grams":5360,"length_cm":13,"width_cm":28,"height_cm":17,"remote":0,"transport":1098,"fuel":137,"surcharge":0,"quote":{"volume":6188,"steps":11,"base":515,"step":53,"transport":1098,"fuel":137,"surcharge":0},"original":null,"billed":1235,"expected":1235,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0314","tracking":"NX-41174","zone":"C","grams":5600,"length_cm":30,"width_cm":19,"height_cm":9,"remote":0,"transport":1544,"fuel":193,"surcharge":0,"quote":{"volume":5130,"steps":12,"base":680,"step":72,"transport":1544,"fuel":193,"surcharge":0},"original":null,"billed":1737,"expected":1737,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0315","tracking":"NX-41027","zone":"C","grams":6710,"length_cm":27,"width_cm":10,"height_cm":15,"remote":0,"transport":1688,"fuel":211,"surcharge":0,"quote":{"volume":4050,"steps":14,"base":680,"step":72,"transport":1688,"fuel":211,"surcharge":0},"original":null,"billed":1899,"expected":1899,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0316","tracking":"NX-41090","zone":"A","grams":4780,"length_cm":43,"width_cm":28,"height_cm":22,"remote":0,"transport":842,"fuel":105,"surcharge":0,"quote":{"volume":26488,"steps":11,"base":380,"step":42,"transport":842,"fuel":105,"surcharge":0},"original":null,"billed":947,"expected":947,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0317","tracking":"NX-41201","zone":"A","grams":6690,"length_cm":43,"width_cm":38,"height_cm":8,"remote":1,"transport":968,"fuel":176,"surcharge":475,"quote":{"volume":13072,"steps":14,"base":380,"step":42,"transport":968,"fuel":121,"surcharge":475},"original":null,"billed":1619,"expected":1564,"delta":55,"reason":"Fuel","state":"Pending","note":"","version":0},{"line_id":"L-0318","tracking":"NX-41118","zone":"B","grams":2650,"length_cm":18,"width_cm":11,"height_cm":28,"remote":0,"transport":833,"fuel":104,"surcharge":0,"quote":{"volume":5544,"steps":6,"base":515,"step":53,"transport":833,"fuel":104,"surcharge":0},"original":null,"billed":937,"expected":937,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0319","tracking":"NX-41099","zone":"C","grams":5250,"length_cm":13,"width_cm":31,"height_cm":16,"remote":0,"transport":1472,"fuel":184,"surcharge":0,"quote":{"volume":6448,"steps":11,"base":680,"step":72,"transport":1472,"fuel":184,"surcharge":0},"original":null,"billed":1656,"expected":1656,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0},{"line_id":"L-0320","tracking":"NX-41278","zone":"B","grams":9310,"length_cm":20,"width_cm":39,"height_cm":20,"remote":0,"transport":1522,"fuel":190,"surcharge":0,"quote":{"volume":15600,"steps":19,"base":515,"step":53,"transport":1522,"fuel":190,"surcharge":0},"original":null,"billed":1712,"expected":1712,"delta":0,"reason":"Matched","state":"Excluded","note":"","version":0}]}};
+      const { rows, rules, id } = audit,
+        base = "/audits/" + id;
+      const $ = (s) => document.getElementById(s);
+      const money = (n) =>
+        (n < 0 ? "−" : "") +
+        "$" +
+        (Math.abs(n) / 100).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      const esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const pair = (label, value) =>
+        '<div class="spread"><span>' + label + "</span><b>" + value + "</b></div>";
+      const badge = (r) => '<span class="pill ' + r.state + '">' + r.state + "</span>";
+      const sum = (list, field) => list.reduce((n, r) => n + r[field], 0);
+      const sorted = rows.slice().sort((a, b) => b.delta - a.delta);
+      const over = sorted.filter((r) => r.delta > 0);
+      const counts = {},
+        colors = {
+          Duplicate: "#117769",
+          Transport: "#6785ca",
+          Surcharge: "#df9651",
+          Fuel: "#9472bd",
+          Mixed: "#9fae46",
+        };
+      let page = 0,
+        chosen = null,
+        timer;
+      const per = 9;
+      $("mode").textContent = interactive ? "LOCAL WORKSPACE" : "READ-ONLY SNAPSHOT";
+      $("subtitle").textContent =
+        rules.name +
+        "   /   " +
+        rows.length +
+        " invoice lines   /   Audit " +
+        id.slice(0, 8).toUpperCase();
+      for (const name of new Set(rows.map((r) => r.reason).sort()))
+        $("reason").add(new Option(name));
+      if (!over.length) $("status").value = "All lines";
+      for (const r of over) counts[r.reason] = (counts[r.reason] || 0) + r.delta;
+      for (const [cause, value] of Object.entries(counts).sort((a, b) => b[1] - a[1])) {
+        const block = document.createElement("span");
+        block.style.cssText = "background:" + colors[cause] + ";flex:" + value;
+        $("bar").append(block);
+        const label = document.createElement("button");
+        label.innerHTML =
+          '<i style="background:' + colors[cause] + '"></i>' + cause + " " + money(value);
+        label.onclick = () => {
+          $("reason").value = cause;
+          $("status").value = "Overbilled";
+          $("search").value = "";
+          resetPage();
+        };
+        $("legend").append(label);
+      }
+      if (!over.length) $("legend").textContent = "No positive variances";
+      $("ruleBody").innerHTML =
+        "<p>" +
+        esc(rules.name) +
+        " · USD</p>" +
+        Object.entries(rules.zones)
+          .map(([z, b]) =>
+            pair("Zone " + z, money(b.base_cents) + " + " + money(b.step_cents) + " / ½ kg"),
+          )
+          .join("") +
+        "<p>Round the higher of actual and dimensional weight up to a half kilogram. Divide cubic centimeters by " +
+        rules.divisor +
+        " for dimensional kilograms.</p><p>Fuel is " +
+        rules.fuel_bps / 100 +
+        "% of transport. Remote delivery adds " +
+        money(rules.remote_cents) +
+        ". Repeated identical shipments are rated at zero after the first line.</p>";
+      $("rules").onclick = () => $("rateDialog").showModal();
+      function metrics() {
+        const selected = over.filter((r) => r.state === "Claim");
+        const short = sorted.filter((r) => r.delta < 0);
+        const data = [
+          ["Potential overbilling", sum(over, "delta"), over.length + " flagged lines"],
+          ["Carrier invoice", sum(rows, "billed"), money(sum(rows, "expected")) + " rated total"],
+          [
+            "Selected for claim",
+            sum(selected, "delta"),
+            over.filter((r) => r.state === "Pending").length + " awaiting review",
+          ],
+          ["Underbilling", -sum(short, "delta"), short.length + " lines kept separate"],
+        ];
+        $("metrics").innerHTML = data
+          .map(
+            ([label, n, sub]) =>
+              '<div class="panel metric"><small>' +
+              label +
+              "</small><strong>" +
+              money(n) +
+              "</strong><p>" +
+              sub +
+              "</p></div>",
+          )
+          .join("");
+      }
+      function draw() {
+        metrics();
+        const q = $("search").value.trim().toLowerCase(),
+          state = $("status").value,
+          why = $("reason").value;
+        const list = sorted.filter(
+          (r) =>
+            (state === "All lines" ||
+              state === r.state ||
+              (state === "Overbilled" && r.delta > 0)) &&
+            (why === "All causes" || why === r.reason) &&
+            (q.startsWith("=")
+              ? r.tracking.toLowerCase() === q.slice(1)
+              : [r.tracking, r.line_id].some((v) => v.toLowerCase().includes(q))),
+        );
+        const total = list.length;
+        page = Math.max(0, Math.min(page, Math.ceil(total / per) - 1));
+        const offset = page * per,
+          shown = list.slice(offset, offset + per);
+        if (!shown.includes(chosen)) chosen = shown[0];
+        $("prev").disabled = page === 0;
+        $("next").disabled = offset + per >= total;
+        $("range").textContent = total
+          ? offset + 1 + "–" + (offset + shown.length) + " of " + total + " lines"
+          : "No matching lines";
+        $("lines").innerHTML =
+          shown
+            .map(
+              (r) =>
+                '<tr data-id="' +
+                r.line_id +
+                '" class="' +
+                (r === chosen ? "selected" : "") +
+                '"><td><button class="ref">' +
+                esc(r.tracking) +
+                "</button></td><td>" +
+                r.reason +
+                "</td><td>" +
+                money(r.billed) +
+                "</td><td>" +
+                money(r.expected) +
+                '</td><td class="' +
+                (r.delta > 0 ? "plus" : "") +
+                '">' +
+                money(r.delta) +
+                "</td><td>" +
+                badge(r) +
+                "</td></tr>",
+            )
+            .join("") || '<tr><td colspan="6">Try a different filter or reset.</td></tr>';
+        detail(chosen);
+      }
+      function detail(r) {
+        if (!r) {
+          $("detail").innerHTML = "<p>Select a line to inspect its charges.</p>";
+          return;
+        }
+        const t = r.quote,
+          orig = r.original;
+        const note = orig
+          ? "Same tracking ID, dimensions and charges as " +
+            esc(orig) +
+            ". Only the first occurrence is billable under this rate card."
+          : "Zone " +
+            r.zone +
+            " · " +
+            r.grams / 1000 +
+            " kg actual · " +
+            (t.volume / rules.divisor).toFixed(3) +
+            " kg dimensional. Billable weight is " +
+            t.steps / 2 +
+            " kg.";
+        const math =
+          money(t.base) + " + " + t.steps + " × " + money(t.step) + " = " + money(t.transport);
+        const msg = r.reason === "Offset" ? "Component variances cancel out. No net claim." : note;
+        $("detail").innerHTML =
+          '<div class="spread"><small class="mono">' +
+          esc(r.line_id) +
+          " / ZONE " +
+          r.zone +
+          "</small>" +
+          badge(r) +
+          "</div><h2>" +
+          esc(r.tracking) +
+          "</h2>" +
+          '<div class="explain"><b>' +
+          r.reason +
+          "</b><p>" +
+          msg +
+          "</p>" +
+          (orig ? '<button class="ref" id="compare">Compare matching lines →</button>' : "") +
+          "</div>" +
+          '<div class="formula">' +
+          pair("Invoiced total", money(r.billed)) +
+          pair("Expected charge", money(r.expected)) +
+          '<div class="rule"></div><div class="total">' +
+          pair("Variance", money(r.delta)) +
+          "</div></div>" +
+          "<details open><summary>Calculation breakdown</summary><p>" +
+          [r.length_cm, r.width_cm, r.height_cm].join(" × ") +
+          " cm · " +
+          r.grams +
+          " g</p>" +
+          pair("Transport", math) +
+          pair("Fuel · " + rules.fuel_bps / 100 + "%", money(t.fuel)) +
+          pair("Remote fee", money(t.surcharge)) +
+          (orig ? "<p>Quote applies to the first occurrence only.</p>" : "") +
+          "<p>Billed breakdown</p>" +
+          pair(
+            "Transport / fuel / fee",
+            [r.transport, r.fuel, r.surcharge].map(money).join(" / "),
+          ) +
+          "</details>" +
+          (r.delta > 0 && interactive
+            ? '<div id="review"><label for="note">Review note</label><textarea rows="2" maxlength="200" id="note" placeholder="Optional reason for this decision">' +
+              esc(r.note) +
+              '</textarea><div class="flex">' +
+              ["Claim", "Waived", "Pending"]
+                .map(
+                  (s, i) =>
+                    '<button data-state="' +
+                    s +
+                    '" class="' +
+                    (i === 0 ? "primary " : "") +
+                    (s === r.state ? "current" : "") +
+                    '">' +
+                    ["Add to claim", "Waive", "Reopen"][i] +
+                    "</button>",
+                )
+                .join("") +
+              "</div></div>"
+            : "<p>" +
+              esc(
+                r.note ||
+                  (!interactive
+                    ? "Read-only report · Select another line to inspect it."
+                    : "No positive difference to claim."),
+              ) +
+              "</p>");
+        if (orig) {
+          $("compare").onclick = () => {
+            $("status").value = "All lines";
+            $("reason").selectedIndex = 0;
+            $("search").value = "=" + r.tracking;
+            page = 0;
+            draw();
+            $("lines").scrollIntoView({block: "center"});
+          };
+        }
+      }
+      $("lines").onclick = (e) => {
+        const tr = e.target.closest("tr[data-id]");
+        if (!tr) return;
+        chosen = rows.find((r) => r.line_id === tr.dataset.id);
+        draw();
+        if (innerWidth <= 1150) $("detail").scrollIntoView({ block: "start" });
+      };
+      function resetPage() {
+        page = 0;
+        chosen = null;
+        draw();
+      }
+      $("prev").onclick = () => {
+        page--;
+        draw();
+      };
+      $("next").onclick = () => {
+        page++;
+        draw();
+      };
+      $("reset").onclick = () => {
+        $("status").selectedIndex = over.length ? 0 : 1;
+        $("reason").selectedIndex = 0;
+        $("search").value = "";
+        resetPage();
+      };
+      $("search").oninput = resetPage;
+      $("status").onchange = resetPage;
+      $("reason").onchange = () => {
+        if (["Underbilled", "Offset", "Matched"].includes($("reason").value))
+          $("status").value = "All lines";
+        resetPage();
+      };
+      function notify(msg) {
+        clearTimeout(timer);
+        $("notice").hidden = false;
+        $("notice").textContent = msg;
+        timer = setTimeout(() => ($("notice").hidden = true), 4800);
+      }
+      async function request(url, method, body) {
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const payload = await res.json();
+        if (!res.ok)
+          throw Error(
+            typeof payload.detail === "string"
+              ? payload.detail
+              : "Invalid input. Check file size, schema or note.",
+          );
+        return payload;
+      }
+      if (interactive) {
+        for (const key of ["xlsx", "html", "import"]) $(key).hidden = false;
+        for (const kind of ["xlsx", "html"]) $(kind).href = base + "/download/" + kind;
+        $("import").onclick = () => $("uploadDialog").showModal();
+        $("cancel").onclick = () => $("uploadDialog").close();
+        $("files").onsubmit = async (e) => {
+          e.preventDefault();
+          $("uploadError").textContent = "";
+          $("run").disabled = true;
+          try {
+            const inv = $("invoice").files[0],
+              rt = $("rateFile").files[0];
+            if (inv.size > 1600000 || rt.size > 12000)
+              throw Error("Use an invoice up to 1.6 MB and a rate card up to 12 KB.");
+            const result = await request("/audits", "POST", {
+              invoice: await inv.text(),
+              rates: await rt.text(),
+            });
+            location.assign("/desk/" + result.id);
+          } catch (err) {
+            $("uploadError").textContent = err.message;
+          } finally {
+            $("run").disabled = false;
+          }
+        };
+        $("detail").onclick = async (e) => {
+          const state = e.target.dataset.state;
+          if (!state) return;
+          const r = chosen,
+            note = $("note")
+              .value.trim()
+              .replace(/[\r\n\t]/g, " ");
+          e.target.disabled = true;
+          try {
+            const result = await request(base + "/lines/" + r.line_id, "PUT", {
+              state,
+              note,
+              version: r.version,
+            });
+            Object.assign(r, { state, note, version: result.version });
+            draw();
+            notify(r.line_id + " · " + state + " saved");
+          } catch (err) {
+            notify(err.message);
+          } finally {
+            e.target.disabled = false;
+          }
+        };
+      }
+      draw();
+    </script>
+  </body>
+</html>
